@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사우나 로드트립 — 도쿄 · 하코네 · 후지 · 시즈오카 4박 5일</title>
+<meta name="description" content="도쿄와 근교를 렌터카로 한 바퀴. 매일 하나 이상의 사우나·온천과 그 지역의 맛을 담은 4박 5일 여정.">
+<meta property="og:title" content="사우나 로드트립 — 도쿄 근교 4박 5일">
+<meta property="og:description" content="땀 흘리고, 냉탕에 들어가고, 바람을 쐬고. 그리고 그 동네의 한 끼.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7; --paper-2:#efe7d7; --ink:#1d2433; --ink-2:#4a5266; --muted:#8a8778;
+    --indigo:#22304f; --vermilion:#c8452c; --steam:#e7ddc9; --line:#d9cfbb;
+    --d1:#c8452c; --d2:#2f7d6d; --d3:#3b5ba5; --d4:#b07a1e; --d5:#7a4a8c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit}
+  .serif{font-family:"Noto Serif KR",serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;background:var(--indigo);color:var(--paper);padding:88px 0 120px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(60% 50% at 80% 10%, rgba(255,255,255,.10), transparent 60%),
+      radial-gradient(40% 40% at 10% 90%, rgba(200,69,44,.35), transparent 70%)}
+  .hero .wrap{position:relative}
+  .eyebrow{letter-spacing:.32em;font-size:12px;text-transform:uppercase;opacity:.75}
+  .hero h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(40px,7vw,84px);line-height:1.08;margin:18px 0 22px;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:#f0a58f}
+  .hero p.lead{font-size:clamp(17px,2vw,20px);max-width:620px;opacity:.9;margin:0}
+  .hero .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .chip{border:1px solid rgba(246,241,231,.35);border-radius:999px;padding:6px 14px;font-size:14px}
+  .fuji{position:absolute;right:-40px;bottom:-2px;width:min(620px,70vw);opacity:.95;pointer-events:none}
+  .kanji{position:absolute;right:28px;top:60px;writing-mode:vertical-rl;font-family:"Noto Serif KR",serif;font-size:15px;letter-spacing:.6em;opacity:.55}
+
+  /* SECTIONS */
+  section{padding:80px 0}
+  .sec-title{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+  .sec-title .no{font-family:"Noto Serif KR",serif;color:var(--vermilion);font-size:15px;letter-spacing:.2em}
+  .sec-title h2{font-family:"Noto Serif KR",serif;font-size:clamp(28px,4vw,40px);margin:0;line-height:1.2}
+  .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  .intro p{margin:0 0 14px;color:var(--ink-2)}
+  .ritual{background:var(--paper-2);border-radius:18px;padding:26px 28px}
+  .ritual h3{margin:0 0 14px;font-family:"Noto Serif KR",serif;font-size:19px}
+  .ritual ol{margin:0;padding:0;list-style:none;counter-reset:r}
+  .ritual li{counter-increment:r;display:flex;gap:14px;padding:10px 0;border-top:1px dashed var(--line)}
+  .ritual li:first-child{border-top:0}
+  .ritual li::before{content:counter(r);flex:0 0 28px;height:28px;border-radius:50%;background:var(--indigo);color:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .ritual b{display:block}
+  .ritual span{color:var(--ink-2);font-size:14px}
+
+  /* MAP */
+  .map-card{background:#fffaf0;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 50px -30px rgba(34,48,79,.35)}
+  .map-card svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--ink-2)}
+  .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .summary{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .summary a{display:block;text-decoration:none;background:var(--paper-2);border-radius:14px;padding:14px 16px;border-top:4px solid var(--c);transition:transform .15s}
+  .summary a:hover{transform:translateY(-3px)}
+  .summary .d{font-size:12px;letter-spacing:.15em;color:var(--c);font-weight:700}
+  .summary .t{font-family:"Noto Serif KR",serif;font-weight:600;font-size:16px;line-height:1.35;margin-top:4px}
+  .summary .s{font-size:13px;color:var(--ink-2);margin-top:6px}
+
+  /* DAY */
+  .day{padding:72px 0;border-top:1px solid var(--line)}
+  .day-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-bottom:34px}
+  .day-num{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(72px,11vw,128px);line-height:.85;color:var(--c)}
+  .day-head .kicker{font-size:13px;letter-spacing:.25em;color:var(--c);font-weight:700}
+  .day-head h2{font-family:"Noto Serif KR",serif;font-size:clamp(26px,3.6vw,38px);margin:6px 0 8px;line-height:1.25}
+  .day-head p{margin:0;color:var(--ink-2);max-width:640px}
+  .day-body{display:grid;grid-template-columns:1.25fr .75fr;gap:40px}
+  .timeline{list-style:none;margin:0;padding:0;position:relative}
+  .timeline::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .timeline li{display:grid;grid-template-columns:52px 1fr;gap:28px;padding:0 0 22px;position:relative}
+  .timeline time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink-2);font-size:15px;padding-top:1px}
+  .timeline li::after{content:"";position:absolute;left:57px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--c)}
+  .timeline li.spa::after{background:var(--c)}
+  .timeline li.food::after{border-radius:3px}
+  .timeline h4{margin:0;font-size:17px;line-height:1.45}
+  .timeline h4 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+  .timeline p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:2px}
+  .tag.spa{background:var(--c);color:#fff}
+  .tag.food{background:var(--steam);color:var(--ink)}
+  .tag.go{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
+  .maplink{font-size:13px;color:var(--c);text-decoration:none;border-bottom:1px solid currentColor;margin-left:4px;white-space:nowrap}
+  .side{display:flex;flex-direction:column;gap:16px}
+  .card{background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px}
+  .card.feature{background:var(--indigo);color:var(--paper);border:0}
+  .card .label{font-size:12px;letter-spacing:.2em;font-weight:700;opacity:.7}
+  .card h5{font-family:"Noto Serif KR",serif;font-size:21px;margin:6px 0 4px;line-height:1.3}
+  .card .jp{font-size:13px;opacity:.7}
+  .card p{font-size:14.5px;margin:10px 0 0;opacity:.92}
+  .card ul{margin:10px 0 0;padding-left:18px;font-size:14.5px}
+  .card li{margin:3px 0}
+
+  /* GUIDE */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tip{background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .tip .ic{font-size:26px}
+  .tip h4{margin:8px 0 6px;font-family:"Noto Serif KR",serif;font-size:18px}
+  .tip p{margin:0;color:var(--ink-2);font-size:14.5px}
+  table.lex{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+  .lex th,.lex td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .lex th{font-family:"Noto Serif KR",serif;white-space:nowrap;width:150px}
+  .lex td.jp{color:var(--muted);white-space:nowrap;width:140px}
+
+  .tally{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+  .tally div{border-left:3px solid var(--vermilion);padding:4px 0 4px 16px}
+  .tally b{font-family:"Noto Serif KR",serif;font-size:40px;display:block;line-height:1.1}
+  .tally span{color:var(--ink-2);font-size:14px}
+
+  footer{background:var(--indigo);color:var(--paper);padding:56px 0 64px;margin-top:40px}
+  footer p{margin:6px 0;opacity:.75;font-size:14px}
+  footer .big{font-family:"Noto Serif KR",serif;font-size:26px;opacity:1}
+
+  @media (max-width:860px){
+    .intro,.day-body{grid-template-columns:1fr}
+    .summary{grid-template-columns:repeat(2,1fr)}
+    .grid3,.tally{grid-template-columns:1fr 1fr}
+    .kanji{display:none}
+    .day-head{grid-template-columns:1fr;gap:6px}
+  }
+  @media (max-width:520px){
+    .summary,.grid3{grid-template-columns:1fr}
+    .lex td.jp{display:none}
+    .timeline::before{left:52px}.timeline li{grid-template-columns:44px 1fr;gap:24px}.timeline li::after{left:47px}
+  }
+  @media print{
+    .hero{padding:40px 0 60px}.fuji{display:none}
+    section,.day{padding:30px 0;break-inside:avoid-page}
+    .maplink{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Sauna Road Trip · Tokyo &amp; Beyond · 4 Nights 5 Days</div>
+    <h1>땀 흘리고, 식히고,<br><em>그리고 한 끼.</em></h1>
+    <p class="lead">도쿄의 도심 스파에서 시작해 하코네의 계곡탕, 후지산 앞 노천탕, 시즈오카의 ‘사우나 성지’를 지나 요코하마의 전망 사우나까지. 네 명이 렌터카로 한 바퀴 도는 5일간의 온천·사우나 여행이에요.</p>
+    <div class="facts">
+      <span class="chip">👥 4인</span><span class="chip">🚗 렌터카</span><span class="chip">♨️ 사우나 · 온천 7곳</span><span class="chip">🍜 지역 명물 14가지</span><span class="chip">⏰ 08:00 시작 · 22:00 취침</span>
+    </div>
+    <div class="kanji">整う · 사우나 후의 개운함</div>
+  </div>
+  <svg class="fuji" viewBox="0 0 620 230" aria-hidden="true">
+    <path d="M0 230 L250 40 Q270 26 290 28 Q312 26 332 40 L620 230 Z" fill="#2c3d63"/>
+    <path d="M250 40 Q270 26 290 28 Q312 26 332 40 L372 72 Q350 64 336 76 Q318 62 300 78 Q284 62 266 76 Q252 64 226 72 Z" fill="#f6f1e7"/>
+    <path d="M0 230 L120 150 L200 190 L300 140 L420 200 L520 160 L620 230 Z" fill="#1a2540" opacity=".9"/>
+  </svg>
+</header>
+
+<main>
+
+<!-- INTRO -->
+<section>
+  <div class="wrap intro">
+    <div>
+      <div class="sec-title"><span class="no">PROLOGUE</span><h2 class="serif">이 여행의 규칙</h2></div>
+      <p>하루에 적어도 한 번은 땀을 빼요. 그리고 그 동네에서만 먹을 수 있는 걸 먹어요. 이 두 가지만 지키면 돼요.</p>
+      <p>동선은 도쿄에서 서쪽으로 크게 한 바퀴 돌아요. 하코네와 후지 고코를 지나 시즈오카까지 내려갔다가, 요코하마를 거쳐 하네다에서 끝나요. 같은 길을 되돌아가는 구간이 없어서 운전이 지루하지 않아요.</p>
+      <p>매일 아침 8시에 움직이기 시작하고, 밤 10시에는 잠자리에 들어요. 사우나 여행의 완성은 결국 깊은 잠이니까요.</p>
+    </div>
+    <div class="ritual">
+      <h3>‘토토노우(整う)’ 사이클</h3>
+      <ol>
+        <li><div><b>사우나 8–12분</b><span>몸이 충분히 데워질 때까지만. 무리하지 않기.</span></div></li>
+        <li><div><b>냉탕 1분</b><span>들어가기 전에 꼭 끼얹는 물(카케유)로 땀을 씻어내기.</span></div></li>
+        <li><div><b>외기욕 5–10분</b><span>의자에 기대 바람을 맞는 시간. 여기서 ‘정돈’돼요.</span></div></li>
+        <li><div><b>3세트 반복</b><span>마지막엔 물 한 잔. 운전자는 충분히 쉬고 출발하기.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-title"><span class="no">ROUTE</span><h2 class="serif">한눈에 보는 동선</h2></div>
+    <div class="map-card">
+      <svg viewBox="0 0 700 380" role="img" aria-label="도쿄에서 하코네, 후지 고코, 시즈오카를 거쳐 요코하마와 하네다로 돌아오는 경로 개념도">
+        <defs>
+          <pattern id="sea" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 Q2.5 2 5 5 T10 5" fill="none" stroke="#cfdbe3" stroke-width="1"/></pattern>
+        </defs>
+        <!-- sea (rough coastline) -->
+        <path d="M0 380 L0 345 Q60 350 90 330 Q120 318 150 326 Q220 300 300 262 Q350 240 400 226 Q470 216 520 190 Q560 168 580 150 Q600 128 640 118 L700 112 L700 380 Z" fill="url(#sea)" opacity=".9"/>
+        <text x="470" y="330" font-size="13" fill="#8aa0ae" letter-spacing="4">太平洋 · PACIFIC</text>
+        <!-- Mt Fuji -->
+        <g transform="translate(212,176)">
+          <path d="M-34 16 L-6 -16 Q0 -21 6 -16 L34 16 Z" fill="#22304f"/>
+          <path d="M-6 -16 Q0 -21 6 -16 L13 -8 Q6 -11 2 -6 Q-2 -11 -8 -6 Q-10 -10 -13 -8 Z" fill="#fff"/>
+          <text x="0" y="34" font-size="12" text-anchor="middle" fill="#4a5266">富士山</text>
+        </g>
+        <!-- routes -->
+        <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M628 48 Q560 140 384 216 L360 228" stroke="#2f7d6d"/>
+          <path d="M360 228 Q320 200 292 196 Q240 160 224 120" stroke="#2f7d6d"/>
+          <path d="M224 120 Q200 150 196 142 Q150 230 72 332" stroke="#3b5ba5"/>
+          <path d="M72 332 L116 316 Q200 240 292 196 Q420 200 568 132" stroke="#b07a1e"/>
+          <path d="M568 132 L632 100" stroke="#7a4a8c" stroke-dasharray="2 8"/>
+        </g>
+        <!-- day1 tokyo ring -->
+        <circle cx="628" cy="48" r="17" fill="none" stroke="#c8452c" stroke-width="3" stroke-dasharray="4 4"/>
+        <!-- nodes -->
+        <g font-size="13" fill="#1d2433" font-weight="700">
+          <g><circle cx="628" cy="48" r="7" fill="#c8452c"/><text x="652" y="44">도쿄</text></g>
+          <g><circle cx="632" cy="100" r="6" fill="#7a4a8c"/><text x="645" y="96">하네다</text></g>
+          <g><circle cx="568" cy="132" r="6" fill="#b07a1e"/><text x="582" y="150">요코하마</text></g>
+          <g><circle cx="384" cy="216" r="6" fill="#2f7d6d"/><text x="396" y="210">오다와라</text></g>
+          <g><circle cx="360" cy="228" r="6" fill="#2f7d6d"/><text x="330" y="256">하코네</text></g>
+          <g><circle cx="292" cy="196" r="5" fill="#fffaf0" stroke="#4a5266" stroke-width="2"/><text x="296" y="186" font-weight="400" fill="#4a5266">고텐바</text></g>
+          <g><circle cx="224" cy="120" r="6" fill="#2f7d6d"/><text x="176" y="106">가와구치코</text></g>
+          <g><circle cx="196" cy="142" r="4" fill="#3b5ba5"/><text x="128" y="150" font-weight="400" fill="#4a5266">나루사와</text></g>
+          <g><circle cx="116" cy="316" r="5" fill="#b07a1e"/><text x="126" y="306" font-weight="400" fill="#4a5266">시미즈</text></g>
+          <g><circle cx="72" cy="332" r="7" fill="#3b5ba5"/><text x="20" y="362">시즈오카</text></g>
+        </g>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#c8452c"></i>Day 1 도쿄 시내 (도보·전철)</span>
+        <span><i style="background:#2f7d6d"></i>Day 2 하코네 → 가와구치코</span>
+        <span><i style="background:#3b5ba5"></i>Day 3 후지 → 시즈오카</span>
+        <span><i style="background:#b07a1e"></i>Day 4 시미즈 → 요코하마</span>
+        <span><i style="background:#7a4a8c"></i>Day 5 하네다</span>
+        <span style="color:var(--muted)">※ 개념도예요. 실제 축척과 도로가 아니에요.</span>
+      </div>
+    </div>
+
+    <div class="summary">
+      <a href="#day1" style="--c:var(--d1)"><div class="d">DAY 1</div><div class="t">도쿄 다운타운</div><div class="s">스파 라쿠아 · 몬자야키</div></a>
+      <a href="#day2" style="--c:var(--d2)"><div class="d">DAY 2</div><div class="t">하코네 계곡탕</div><div class="s">덴잔 토지쿄 · 호토</div></a>
+      <a href="#day3" style="--c:var(--d3)"><div class="d">DAY 3</div><div class="t">후지산과 성지</div><div class="s">유라리 · 사우나 시키지</div></a>
+      <a href="#day4" style="--c:var(--d4)"><div class="d">DAY 4</div><div class="t">항구에서 항구로</div><div class="s">사와야카 · 스카이스파</div></a>
+      <a href="#day5" style="--c:var(--d5)"><div class="d">DAY 5</div><div class="t">마지막 한 번</div><div class="s">헤이와지마 · 하네쓰키 교자</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 1 -->
+<article class="day" id="day1" style="--c:var(--d1)">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="day-num">01</div>
+      <div>
+        <div class="kicker">DAY 1 · TOKYO DOWNTOWN</div>
+        <h2>시장에서 아침을, 도심 한가운데서 땀을</h2>
+        <p>첫날은 차 없이 움직여요. 도쿄 시내는 주차가 어렵고 비싸서, 걷고 전철을 타는 편이 훨씬 가벼워요. 어시장의 아침과 시타마치(옛 서민 동네)의 맛으로 여행을 시작해요.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <ol class="timeline">
+        <li class="food"><time>08:00</time><div><h4><span class="tag food">아침</span>츠키지 장외시장<small>築地場外市場</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=築地場外市場" target="_blank" rel="noopener">지도</a></h4><p>카이센동(해산물 덮밥)과 갓 구운 다마고야키를 들고 골목을 걸으며 먹어요.</p></div></li>
+        <li><time>10:00</time><div><h4><span class="tag go">산책</span>아사쿠사 센소지<small>浅草寺</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=浅草寺" target="_blank" rel="noopener">지도</a></h4><p>가미나리몬에서 나카미세 거리를 따라 본당까지 걸어요.</p></div></li>
+        <li class="food"><time>12:00</time><div><h4><span class="tag food">점심</span>에도마에 텐동 또는 도죠나베</h4><p>아사쿠사의 진한 소스 텐동(大黒家天麩羅)이나, 에도 시대부터 이어진 미꾸라지 전골(駒形どぜう) 중에서 골라요.</p></div></li>
+        <li class="spa"><time>14:00</time><div><h4><span class="tag spa">♨ 사우나</span>스파 라쿠아<small>Spa LaQua</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Spa+LaQua+東京ドームシティ" target="_blank" rel="noopener">지도</a></h4><p>도쿄돔시티 안에 있는 도심형 천연온천 스파예요. 여러 종류의 사우나와 노천탕, 휴게 라운지까지 있어서 3시간쯤 여유 있게 보내기 좋아요.</p></div></li>
+        <li class="food"><time>18:00</time><div><h4><span class="tag food">저녁</span>츠키시마 몬자야키 거리<small>月島もんじゃストリート</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=月島もんじゃストリート" target="_blank" rel="noopener">지도</a></h4><p>철판 앞에 넷이 둘러앉아 직접 부쳐 먹는 도쿄 서민 음식이에요. 명란 떡 치즈 몬자가 기본이에요.</p></div></li>
+        <li><time>20:00</time><div><h4><span class="tag go">숙소</span>시나가와 · 하마마쓰초 일대</h4><p>다음 날 도메이 고속도로로 나가기 편한 위치예요. 22:00 취침.</p></div></li>
+      </ol>
+      <aside class="side">
+        <div class="card feature"><div class="label">TODAY'S SAUNA</div><h5>스파 라쿠아</h5><div class="jp">東京都文京区 · 도쿄돔시티</div><p>첫날의 긴장을 풀어주는 곳이에요. 비행기 피로가 남아 있다면 사우나는 짧게, 외기욕은 길게 하세요.</p></div>
+        <div class="card"><div class="label">LOCAL TASTE</div><h5>도쿄의 맛</h5><ul><li>카이센동 · 다마고야키</li><li>에도마에 텐동</li><li>몬자야키</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<!-- DAY 2 -->
+<article class="day" id="day2" style="--c:var(--d2)">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="day-num">02</div>
+      <div>
+        <div class="kicker">DAY 2 · ODAWARA → HAKONE → KAWAGUCHIKO</div>
+        <h2>계곡 소리를 들으며 몸을 담그는 날</h2>
+        <p>아침에 렌터카를 받아 서쪽으로 출발해요. 어묵의 도시 오다와라, 온천 마을 하코네를 지나 해 질 무렵 후지산 아래 호숫가에 도착하는 날이에요.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <ol class="timeline">
+        <li><time>08:00</time><div><h4><span class="tag go">출발</span>렌터카 픽업 → 도메이 고속도로</h4><p>오다와라까지 약 1시간 20분이에요.</p></div></li>
+        <li class="food"><time>09:30</time><div><h4><span class="tag food">명물</span>스즈히로 가마보코노사토<small>鈴廣かまぼこの里</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=鈴廣かまぼこの里" target="_blank" rel="noopener">지도</a></h4><p>오다와라 가마보코(어묵)를 시식하고 체험도 할 수 있어요. 간식으로 몇 개 사서 차에 실어 두세요.</p></div></li>
+        <li class="food"><time>11:30</time><div><h4><span class="tag food">점심</span>하코네유모토 유바동<small>湯葉丼 直吉</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=湯葉丼+直吉+箱根湯本" target="_blank" rel="noopener">지도</a></h4><p>하코네의 맑은 물로 만든 두부와 유바(두부껍질)를 계란과 함께 덮밥으로 즐겨요.</p></div></li>
+        <li class="spa"><time>13:00</time><div><h4><span class="tag spa">♨ 온천</span>덴잔 토지쿄<small>天山湯治郷</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=天山湯治郷" target="_blank" rel="noopener">지도</a></h4><p>하코네를 대표하는 당일치기 온천이에요. 바위 사이로 흐르는 계곡을 따라 노천탕이 이어져 있어요. 사우나 뒤에 계곡 바람으로 외기욕을 하는 게 이곳의 묘미예요.</p></div></li>
+        <li><time>16:00</time><div><h4><span class="tag go">드라이브</span>아시노코 → 고텐바 → 가와구치코</h4><p>호숫가 도로를 따라 달리다 후지산 쪽으로 올라가요. 약 1시간 15분이에요.</p></div></li>
+        <li class="food"><time>17:30</time><div><h4><span class="tag food">저녁</span>야마나시 향토요리 호토<small>ほうとう不動</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=ほうとう不動+河口湖" target="_blank" rel="noopener">지도</a></h4><p>넓적한 면에 호박과 채소를 넣어 된장으로 끓인 냄비 요리예요. 12월 저녁에 딱 맞는 메뉴예요.</p></div></li>
+        <li class="spa"><time>19:00</time><div><h4><span class="tag spa">♨ 온천</span>후지산 뷰 온천 료칸</h4><p>객실이나 노천탕에서 후지산이 보이는 숙소를 고르세요. 자기 전에 한 번 더 몸을 데우고 22:00에 취침해요.</p></div></li>
+      </ol>
+      <aside class="side">
+        <div class="card feature"><div class="label">TODAY'S ONSEN</div><h5>덴잔 토지쿄</h5><div class="jp">神奈川県 箱根町 · 하코네유모토 인근</div><p>‘탕치(湯治)’라는 이름처럼 오래 머물며 쉬는 분위기의 온천이에요. 시간 여유를 넉넉히 잡으세요.</p></div>
+        <div class="card"><div class="label">LOCAL TASTE</div><h5>오다와라 · 하코네 · 야마나시</h5><ul><li>오다와라 가마보코</li><li>하코네 유바동</li><li>호토 나베</li></ul></div>
+        <div class="card"><div class="label">DRIVER'S NOTE</div><p style="margin-top:6px">하코네와 후지 사이 산길은 12월에 얼어 있을 수 있어요. 해가 지기 전에 넘어가는 게 좋아요.</p></div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<!-- DAY 3 -->
+<article class="day" id="day3" style="--c:var(--d3)">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="day-num">03</div>
+      <div>
+        <div class="kicker">DAY 3 · MT. FUJI → SHIZUOKA</div>
+        <h2>후지산을 보며 한 번, 성지에서 또 한 번</h2>
+        <p>이 여행의 하이라이트예요. 아침엔 후지산을 정면으로 바라보는 노천탕에, 오후엔 사우나를 좋아하는 사람들이 ‘성지’라고 부르는 시즈오카의 사우나에 가요.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <ol class="timeline">
+        <li><time>08:00</time><div><h4><span class="tag go">포토</span>아라쿠라야마 센겐 공원<small>新倉山浅間公園</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=新倉山浅間公園" target="_blank" rel="noopener">지도</a></h4><p>오층탑 뒤로 후지산이 보이는 바로 그 풍경이에요. 계단이 많으니 편한 신발을 신으세요. 오이시 공원 호숫가도 좋은 대안이에요.</p></div></li>
+        <li class="spa"><time>10:00</time><div><h4><span class="tag spa">♨ 온천</span>후지 조보노유 유라리<small>富士眺望の湯 ゆらり</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=富士眺望の湯+ゆらり" target="_blank" rel="noopener">지도</a></h4><p>이름 그대로 후지산이 보이는 온천이에요. 맑은 겨울 아침에는 노천탕에서 눈 덮인 정상이 선명하게 보여요.</p></div></li>
+        <li class="food"><time>12:00</time><div><h4><span class="tag food">점심</span>요시다 우동<small>吉田のうどん</small></h4><p>후지요시다의 향토 우동이에요. 일본에서 가장 단단하다는 말이 있을 만큼 쫄깃한 면에 양배추와 말고기를 올리고, 매콤한 양념 ‘스리다네’를 곁들여요.</p></div></li>
+        <li><time>13:30</time><div><h4><span class="tag go">드라이브</span>시즈오카시로 이동</h4><p>후지산 서쪽을 돌아 남쪽으로 내려가요. 약 1시간 30분이에요.</p></div></li>
+        <li class="spa"><time>15:00</time><div><h4><span class="tag spa">♨ 사우나</span>사우나 시키지<small>サウナしきじ</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=サウナしきじ" target="_blank" rel="noopener">지도</a></h4><p>사우나 애호가들이 ‘성지’라고 부르는 곳이에요. 핵심은 지하에서 끌어올린 천연수 냉탕이에요. 그 물을 그대로 마실 수 있을 만큼 깨끗하고 부드러워요. 약초 향이 나는 약탕 사우나도 꼭 들어가 보세요.</p></div></li>
+        <li class="food"><time>18:30</time><div><h4><span class="tag food">저녁</span>시즈오카 오뎅 · 아오바 오뎅 골목<small>青葉おでん街</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=青葉おでん街+静岡" target="_blank" rel="noopener">지도</a></h4><p>검은 국물에 꼬치째 끓인 오뎅에 가루 생선(다시코)과 파래 가루를 뿌려 먹어요. 작은 가게를 두세 곳 돌아보세요.</p></div></li>
+        <li><time>20:30</time><div><h4><span class="tag go">숙소</span>시즈오카역 주변</h4><p>22:00 취침.</p></div></li>
+      </ol>
+      <aside class="side">
+        <div class="card feature"><div class="label">THE HIGHLIGHT</div><h5>사우나 시키지</h5><div class="jp">静岡県 静岡市 駿河区</div><p>이번 여행에서 하나만 골라야 한다면 여기예요. 사우나 → 천연수 냉탕 → 외기욕을 천천히 세 번 돌아보세요.</p></div>
+        <div class="card"><div class="label">LOCAL TASTE</div><h5>후지요시다 · 시즈오카</h5><ul><li>요시다 우동</li><li>시즈오카 오뎅</li></ul></div>
+        <div class="card"><div class="label">NOTE</div><p style="margin-top:6px">시키지는 여탕이 남탕보다 작고, 남녀의 이용 시간이 다를 수 있어요. 일행 구성에 맞춰 미리 확인하세요.</p></div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<!-- DAY 4 -->
+<article class="day" id="day4" style="--c:var(--d4)">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="day-num">04</div>
+      <div>
+        <div class="kicker">DAY 4 · SHIMIZU → GOTEMBA → YOKOHAMA</div>
+        <h2>시미즈 항구에서 요코하마 항구까지</h2>
+        <p>참치의 항구 시미즈에서 아침을 먹고, 시즈오카 사람들이 사랑하는 햄버그를 먹은 뒤, 동쪽으로 달려 요코하마의 빌딩 위 사우나에서 하루를 마무리해요.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <ol class="timeline">
+        <li class="food"><time>08:00</time><div><h4><span class="tag food">아침</span>시미즈 가시노이치<small>清水 河岸の市</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=清水+河岸の市" target="_blank" rel="noopener">지도</a></h4><p>참치 수확량으로 유명한 시미즈항의 시장이에요. 마구로동과 스루가만의 사쿠라에비(벚꽃새우)를 맛보세요.</p></div></li>
+        <li><time>09:30</time><div><h4><span class="tag go">전망</span>미호노마쓰바라 또는 니혼다이라<small>三保松原 · 日本平</small></h4><p>소나무 해변 너머로, 혹은 언덕 위에서 바다와 후지산을 한 번에 담아요.</p></div></li>
+        <li class="food"><time>11:00</time><div><h4><span class="tag food">점심</span>탄야키 레스토랑 사와야카<small>炭焼きレストランさわやか</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=さわやか+御殿場インター店" target="_blank" rel="noopener">지도</a></h4><p>시즈오카현에만 있는 숯불 햄버그 체인이에요. 주먹 모양 ‘겐코츠 햄버그’를 테이블에서 반으로 갈라 마무리해 줘요. 대기가 길어서 도착하자마자 번호표부터 뽑는 게 좋아요.</p></div></li>
+        <li><time>13:00</time><div><h4><span class="tag go">선택</span>고텐바 프리미엄 아울렛</h4><p>쇼핑하거나 쉬어가는 시간이에요. 날이 맑으면 주차장에서도 후지산이 보여요.</p></div></li>
+        <li><time>15:00</time><div><h4><span class="tag go">드라이브</span>요코하마로 이동</h4><p>약 1시간 15분이에요. 주말 오후라면 도메이 상행선 정체를 감안해서 조금 일찍 출발하세요.</p></div></li>
+        <li class="spa"><time>16:30</time><div><h4><span class="tag spa">♨ 사우나</span>스카이스파 YOKOHAMA<small>スカイスパYOKOHAMA</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=スカイスパYOKOHAMA" target="_blank" rel="noopener">지도</a></h4><p>요코하마역 바로 앞 빌딩 높은 층에 있는 사우나예요. 통창 너머로 도시 풍경을 보며 쉴 수 있어요. 해 질 무렵에 가면 야경으로 바뀌는 순간을 볼 수 있어요.</p></div></li>
+        <li class="food"><time>19:00</time><div><h4><span class="tag food">저녁</span>요코하마 중화가 또는 이에케이 라멘<small>横浜中華街 · 吉村家</small></h4><p>중화가에서 여러 가게를 돌며 먹거나, 진한 돈코츠 간장 라멘인 ‘이에케이’의 원조 요시무라야에 가보세요.</p></div></li>
+        <li><time>21:00</time><div><h4><span class="tag go">숙소</span>요코하마역 주변</h4><p>22:00 취침.</p></div></li>
+      </ol>
+      <aside class="side">
+        <div class="card feature"><div class="label">TODAY'S SAUNA</div><h5>스카이스파 YOKOHAMA</h5><div class="jp">神奈川県 横浜市 西区 · 요코하마역</div><p>시키지가 ‘물’의 사우나라면, 이곳은 ‘풍경’의 사우나예요. 긴 운전 끝에 몸을 풀기 좋아요.</p></div>
+        <div class="card"><div class="label">LOCAL TASTE</div><h5>시즈오카 · 요코하마</h5><ul><li>시미즈 마구로동 · 사쿠라에비</li><li>사와야카 겐코츠 햄버그</li><li>중화가 / 이에케이 라멘</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<!-- DAY 5 -->
+<article class="day" id="day5" style="--c:var(--d5)">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="day-num">05</div>
+      <div>
+        <div class="kicker">DAY 5 · HANEDA</div>
+        <h2>공항 옆에서 마지막으로 한 번 더</h2>
+        <p>떠나는 날에도 땀은 빼요. 공항 바로 옆 온천에서 마지막 사이클을 돌고, 교자를 먹고, 차를 반납하면 여행이 끝나요.</p>
+      </div>
+    </div>
+    <div class="day-body">
+      <ol class="timeline">
+        <li><time>08:00</time><div><h4><span class="tag go">출발</span>체크아웃 → 하네다 방면</h4><p>약 30분이에요.</p></div></li>
+        <li class="spa"><time>08:30</time><div><h4><span class="tag spa">♨ 온천</span>천연온천 헤이와지마<small>天然温泉 平和島</small> <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=天然温泉+平和島" target="_blank" rel="noopener">지도</a></h4><p>하네다공항 근처의 대형 온천 시설이에요. 짐을 맡기고 여유 있게 마지막 사우나를 즐길 수 있어요.</p></div></li>
+        <li class="food"><time>11:30</time><div><h4><span class="tag food">점심</span>가마타 하네쓰키 교자<small>羽根つき餃子</small></h4><p>바삭한 ‘날개’가 붙은 군만두예요. 가마타가 원조로 알려진 동네예요.</p></div></li>
+        <li><time>13:00</time><div><h4><span class="tag go">반납</span>하네다공항 렌터카 반납 → 출국</h4><p>다음 사우나 여행을 기약하며.</p></div></li>
+      </ol>
+      <aside class="side">
+        <div class="card feature"><div class="label">LAST SAUNA</div><h5>천연온천 헤이와지마</h5><div class="jp">東京都 大田区 · 하네다 인근</div><p>비행 전이라면 사우나는 2세트 정도로 가볍게 하고, 수분을 충분히 보충하세요.</p></div>
+        <div class="card"><div class="label">LOCAL TASTE</div><h5>오타구 가마타</h5><ul><li>하네쓰키 교자</li></ul></div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<!-- TALLY -->
+<section style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-title"><span class="no">IN NUMBERS</span><h2 class="serif">5일 동안</h2></div>
+    <div class="tally">
+      <div><b>7</b><span>곳의 사우나 · 온천</span></div>
+      <div><b>4</b><span>개 광역 지역 (도쿄 · 가나가와 · 야마나시 · 시즈오카)</span></div>
+      <div><b>14</b><span>가지 지역 명물</span></div>
+      <div><b>0</b><span>번의 되돌아가는 길</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-title"><span class="no">TRAVEL NOTES</span><h2 class="serif">떠나기 전에</h2></div>
+    <div class="grid3">
+      <div class="tip"><div class="ic">❄️</div><h4>겨울 타이어 필수</h4><p>하코네와 후지 구간은 12월에 눈이 오거나 길이 얼 수 있어요. 렌터카는 꼭 <b>스터드리스(겨울용) 타이어</b> 옵션으로 예약하세요.</p></div>
+      <div class="tip"><div class="ic">🕒</div><h4>영업시간 확인</h4><p>온천과 식당의 영업시간, 정기 휴무일은 바뀔 수 있어요. 출발 전에 각 시설의 공식 사이트를 꼭 확인하세요.</p></div>
+      <div class="tip"><div class="ic">🚫</div><h4>문신 규정</h4><p>대부분의 일본 온천은 문신이 있으면 입장을 제한해요. 해당되는 일행이 있다면 커버 스티커가 허용되는지 미리 확인하세요.</p></div>
+      <div class="tip"><div class="ic">🧺</div><h4>준비물</h4><p>대형 시설은 수건과 관내복을 빌려줘요. 작은 사우나에서는 수건을 따로 살 수 있게 동전을 챙기면 편해요.</p></div>
+      <div class="tip"><div class="ic">🅿️</div><h4>주차</h4><p>도심 시설(라쿠아, 스카이스파)은 주변 유료 주차장을 이용해요. 숙소를 예약할 때 주차가 되는지 함께 확인하세요.</p></div>
+      <div class="tip"><div class="ic">💧</div><h4>운전자 컨디션</h4><p>사우나 직후 바로 운전하지 말고, 최소 30분은 쉬고 수분을 보충한 뒤 출발하세요. 운전은 넷이 번갈아 하는 걸 추천해요.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:28px;padding:26px 28px">
+      <div class="label" style="color:var(--vermilion)">GLOSSARY</div>
+      <h5>사우나 용어 미니 사전</h5>
+      <table class="lex">
+        <tr><th>토토노우</th><td class="jp">整う</td><td>사우나, 냉탕, 외기욕을 거친 뒤 찾아오는 깊은 이완 상태를 말해요.</td></tr>
+        <tr><th>미즈부로</th><td class="jp">水風呂</td><td>냉탕이에요. 들어가기 전에 꼭 몸의 땀을 씻어내세요.</td></tr>
+        <tr><th>가이키요쿠</th><td class="jp">外気浴</td><td>바깥 공기를 쐬며 쉬는 외기욕이에요.</td></tr>
+        <tr><th>뢰일리</th><td class="jp">ロウリュ</td><td>달군 돌에 물을 부어 증기를 일으키는 핀란드식 의식이에요.</td></tr>
+        <tr><th>센토</th><td class="jp">銭湯</td><td>동네 공중목욕탕이에요. 온천수가 아닌 곳도 많아요.</td></tr>
+        <tr><th>히가에리 온센</th><td class="jp">日帰り温泉</td><td>숙박 없이 이용하는 당일치기 온천이에요.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">整いの旅へ — 개운한 여행 되세요.</p>
+    <p>4인 렌터카 사우나 로드트립 · 4박 5일 일정 가이드</p>
+    <p>이동 시간은 정체가 없을 때의 대략적인 시간이에요. 시설 정보는 출발 전에 공식 채널에서 다시 확인하세요.</p>
+  </div>
+</footer>
+
+</body>
+</html>
