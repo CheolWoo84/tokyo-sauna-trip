@@ -1,0 +1,120 @@
+{
+"fx": 8.2,
+"traffic": 1.25,
+"people": ["엄씨", "오리", "멤버 3", "멤버 4"],
+"sea": [
+"M196 700 L196 404 L193 383 L208 361 L224 361 L220 332 L224 311 L243 297 L284 282 L302 277 L321 277 L349 282 L376 282 L384 304 L399 337 L403 364 L425 361 L419 337 L442 321 L452 306 L423 292 L413 261 L411 237 L423 227 L415 215 L434 208 L438 202 L454 194 L469 174 L467 158 L460 141 L466 127 L497 122 L512 131 L544 107 L563 122 L590 141 L590 155 L575 170 L563 194 L540 208 L520 227 L512 237 L501 256 L467 280 L493 292 L493 318 L487 330 L479 347 L485 361 L485 438 L500 700 Z",
+"M575 438 L590 380 L629 371 L672 361 L688 337 L709 309 L713 289 L701 251 L704 232 L727 189 L746 155 L793 107 L850 96 L890 89 L885 62 L820 -27 L815 -200 L1200 -200 L1200 700 L575 700 Z",
+"M-14 368 L44 366 L76 376 L103 388 L107 409 L107 700 L-300 700 L-300 372 Z"
+],
+"nodes": [
+{"id": "narita", "ko": "나리타공항", "ja": "成田国際空港", "mapq": "成田空港 第3ターミナル", "lat": 35.7775, "lon": 140.3865},
+{"id": "rental", "ko": "렌터카 반납 영업소", "mapq": "成田空港 レンタカー 返却", "lat": 35.781475, "lon": 140.379929},
+{"id": "boso", "ko": "BOSO HOUSE", "mapq": "君津駅", "lat": 35.333725, "lon": 139.906174},
+{"id": "noma", "ko": "NOMA.", "mapq": "御殿場駅", "lat": 35.295341, "lon": 138.938629},
+{"id": "omo5", "ko": "OMO5 요코하마 바샤미치", "ja": "OMO5横浜馬車道", "mapq": "OMO5横浜馬車道 by 星野リゾート", "lat": 35.450916, "lon": 139.636551},
+{"id": "illi", "ko": "illi Aest 03", "mapq": "五反田駅", "lat": 35.627762, "lon": 139.726425}
+],
+"parkFor": {"satoyama-terrace": "p-satoyama", "futtsu-tower": "p-futtsu-3", "umihotaru": "p-umihotaru", "thermal-climb": "p-thermal", "gotemba-outlet": "p-gotemba-outlet", "panorama-dai": "p-panorama-dai", "cycl": "p-cycl", "omo5": "p-kitanaka", "osanbashi": "p-osanbashi", "saunahouse": "p-times-cinepit", "shibuya-sky": "p-cerulean", "shibuya-saunas": "p-cerulean"},
+"parkCost": [
+{"ko": "요코하마 1박(1/18–19)", "yen": 3600, "note": "기타나카 노트, 평일 상한 1,800엔 × 2"},
+{"ko": "가와사키 치네피트", "yen": 300, "note": "사우나하우스 할인 5시간"},
+{"ko": "1/19 도쿄 오후", "yen": null, "note": "동선이 정해지지 않았어요"},
+{"ko": "1/19 고탄다 1박", "yen": null, "note": "숙소 예약서 확인 필요"},
+{"ko": "시부야 세룰리안 타워", "day": 5, "from": "shibuya-saunas", "to": "p-cerulean", "unit": 30, "rate": 500, "cap": 4000, "note": "일정의 주차 시간으로 계산"}
+],
+"meals4": ["1/19 점심 · 엄씨 일정", "1/19 저녁 · 엄씨 일정"],
+"genreTone": {"붕장어": "d", "전갱이": "d", "해산물": "d", "야키니쿠": "e", "이자카야": "e", "소바": "c", "장어": "e", "가정식": "c", "중화": "e", "돈카츠": "c", "일식": "a", "스시": "d", "향토요리": "c", "텐동": "c", "함박": "e", "광둥요리": "e", "쓰촨요리": "e", "오니기리": "a", "카츠동": "c", "생선 정식": "d", "몬자야키": "e", "디저트": "c", "카페": "a", "베이커리": "c", "소프트크림": "a", "특산품": "a", "마트": "a", "쇼핑": "d", "건축": "b", "자연": "b", "전망": "b", "산책": "b", "혼욕 사우나": "b", "남녀 분리 사우나": "b"},
+"mark": {"hamabe-kanaya":"はまべ","marutoshi-hagiu":"まるとし","daisada-futtsu":"大定","kanaya-shokujidokoro-unconfirmed":"かなや","kamashin-kimitsu":"かましん","jinbee-kimitsu":"じんべえ","unasho-susono":"うな匠","shokujidokoro-susono":"すその","fukasawa-jurigi":"ふかさわ","shigenoya-gotemba":"茂乃家","en-yoshino-honten":"enよしの","katsuei-gotemba":"かつ榮","shunsai-yamashiro-gotemba":"やま城","kintaro-gotemba":"金太郎","kawashima-gotemba":"川島","sentaro-fujiyoshida":"千太郎","kosaku-yamanakako":"小作","sendeya-yamanakako":"せんでゃー","kaneko-hannosuke-gotemba":"金子半之助","keitokuchin-honten-yokohama":"景徳鎮","maruwa-kannai":"丸和","ootaki-yakiniku-bashamichi":"大滝","ito-tonkatsu-shibuya-fukuras":"伊とう","gonbee-shibuya-chikagai":"権米衛","tarekatsu-shibuya":"タレカツ","sakura-shibuya-jinnan":"神楽坂さくら","midori-sushi-shibuya":"美登利","uogashi-nihonichi-dogenzaka":"魚がし日本一","togoshiya-dogenzaka":"戸越屋","takeda-kaihin-shokudo":"たけだ","moheji-souhonten-tsukishima":"もへじ","kura-monja-tsukishima":"蔵","kondo-honten-tsukishima":"こんどう","koboreya-enishi-tsukishima":"こぼれや","moheji-shibuya-scramble-square":"もへじ","okoge-shibuya":"おこげ","cafe-hachimitsu-koubou":"はちみつ工房","cafe-non-cafe-gallery":"NON Café","cafe-fujino-delice":"フジノデリス","cafe-frufull-gotemba":"フルフール","cafe-normandie-chocolat":"Normandie","cafe-youcha-chukagai":"優茶","cafe-pierre-herme-aoyama":"Pierre Hermé","cafe-bread-espresso-omotesando":"パンと","cafe-amam-dacotan-omotesando":"AMAM DACOTAN","cafe-junibun-bakery-shibuya":"ジュウニブン","cafe-jean-francois-markcity":"JEAN FRANÇOIS","cafe-echire-patisserie-shibuya":"エシレ","shop-maxvalu-gotemba-higashitanaka":"マックスバリュ","shop-samomo-omotesando":"samomo","satoyama-terrace":"SATOYAMA TERRACE","thermal-climb":"THERMAL CLIMB","saunahouse":"saunahouse","hamakanaya-port":"浜金谷港","panorama-dai":"パノラマ台"},
+"foodIntro": {
+"1": {"photo": "aji", "h": "보소 바다에서 나는 전갱이와 붕장어", "p": "가나야의 전갱이는 살이 두툼한 튀김으로, 훗쓰의 붕장어 하카리메는 덮밥으로 먹어요. 나메로는 전갱이를 된장과 다진 회, 산가야키는 그걸 구운 거예요."},
+"2": {"photo": "unadon", "h": "점심은 빠르게, 저녁은 숯불 앞에서", "p": "13시 입장을 지키려면 점심은 11시에 여는 집이 안전해요. 사우나를 마친 저녁에는 와규, 장어, 중화요리 중에 골라요."},
+"3": {"photo": "chinatown", "h": "낮에는 후지산 기슭, 밤에는 차이나타운", "p": "센타로에 들르면 이동이 늘어나는 대신 현지 스시를 먹어요. 저녁은 도착 시각과 마지막 주문을 먼저 확인하세요."},
+"4": {"photo": "monja", "h": "몬자야키는 철판에서 바로", "p": "츠키시마는 몬자 거리 자체가 볼거리이고, 시부야는 사모모와 스카이에서 가까워요. 넷이면 몬자 세 판에 오코노미야키 하나가 적당해요."},
+"5": {"photo": "tonkatsu", "h": "집결 전, 75분의 점심", "p": "앉아서 먹을지, 포장하고 쇼핑할지부터 정하면 쉬워요. 12시 15분이 지나면 새로 들어가지 않는 게 좋아요."}
+},
+"winter": ["스터드리스 타이어 네 개를 끼운 차인지 예약할 때 확인하세요.", "국제운전면허증, 국내 면허증, 여권을 함께 챙기세요.", "차 높이를 꼭 물어보세요. 도심 주차장은 1.55m 제한이 많아요.", "사우나를 마치면 물을 마시고 충분히 쉰 뒤에 출발하세요.", "스소노 고원, 고텐바, 야마나카코는 길이 얼 수 있어요. 눈이 오면 산길 전망대는 빼세요.", "ETC 카드와 면책·NOC 보상, 캐리어 네 개가 실리는지도 확인하세요."],
+"sauna": {
+"satoyama-terrace": {"feeText": "¥3,850", "yen": 3850, "time": "2시간 30분", "mode": "수영복 · 남녀 함께", "res": "필요 없음", "pay": "현장"},
+"thermal-climb": {"feeText": "¥8,800", "yen": 8800, "time": "5시간 (13–18시)", "mode": "수영복 · 남녀 함께", "res": "확정", "pay": "예약 내역 확인"},
+"cycl": {"feeText": "¥4,290", "yen": 4290, "time": "2시간 30분", "mode": "수영복 · 남녀 함께", "res": "아직 안 함", "pay": "예약 시 결제"},
+"saunahouse": {"feeText": "¥2,700", "yen": 2700, "time": "3시간", "mode": "남녀 분리", "res": "당일 입장", "pay": "현장"},
+"shibuya-saunas": {"feeText": "¥3,200", "yen": 3200, "time": "여 3시간 30분 · 남 2시간 30분", "mode": "여 LÄMPI · 남 WOODS", "res": "당일 입장", "pay": "현장"}
+},
+"stays": [
+{"id": "boso", "day": 1, "ko": "BOSO HOUSE", "area": "지바현 기미쓰", "text": "첫날 밤 숙소예요. 오도야에서 장을 본 뒤 들어가요.", "won": 210862, "url": "https://www.airbnb.co.kr/rooms/1762326583079434687", "priv": true},
+{"id": "noma", "day": 2, "ko": "NOMA.", "area": "시즈오카현 고텐바", "text": "써멀클라임을 마치고 저녁을 먹은 뒤 체크인해요.", "won": 184699, "url": "https://www.airbnb.co.kr/rooms/1828643751468932366", "priv": true},
+{"id": "omo5", "day": 3, "ko": "OMO5 요코하마 바샤미치", "area": "요코하마 기타나카", "text": "차이나타운과 오산바시까지 걸어갈 수 있어요. 주차장은 23:30–06:45에 드나들 수 없고, 높이 1.55m(일부 2.05m)까지 들어가요.", "won": 361950, "url": "https://hoshinoresorts.com/ja/hotels/omo5yokohamabashamichi/", "priv": false},
+{"id": "illi", "day": 4, "ko": "illi Aest 03", "area": "도쿄 고탄다", "text": "마지막 날 아침 시부야까지 차로 가까워요. 주차 조건은 예약서에서 확인하세요.", "won": 354012, "url": "https://www.airbnb.co.kr/rooms/1613028773954971581", "priv": true}
+],
+"days": [
+{"n": 1, "date": "2027-01-16", "wd": "토", "tab": "보소", "en": "CHIBA / BOSO", "photo": "futtsu", "title": "바다에서 점심, 숲에서 첫 사우나", "lede": "나리타에서 차를 받아 보소반도로 내려가요. 바닷가 마을에서 점심을 먹고, 숲속 사토야마 테라스에서 장작 사우나로 시작해요.", "key": ["사우나", "2시간 30분", "사토야마"], "jma": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=120000",
+"wx": [{"ko": "훗쓰 · 사토야마", "p": [35.2046, 139.9162], "avg": "10° / 2°", "wet": "20%"}, {"ko": "기미쓰", "p": [35.3337, 139.9062], "avg": "10° / 2°", "wet": "20%"}],
+"spotH": "바닷마을과 특산품", "spotP": "점심 식당이 훗쓰면 김 직매장과 전망탑, 가나야면 항구와 호타 초등학교가 가까워요.",
+"start": {"at": "10:00", "loc": "narita", "label": "렌터카 출발", "q": "나리타공항 출발 시각", "hint": "항공편이 정해지지 않아 10시로 가정했어요"},
+"blocks": [
+{"k": "slot", "key": "1.lunch", "label": "점심", "meal": "점심", "def": "isone-futtsu", "opts": ["isone-futtsu", "marutoshi-hagiu", "daisada-futtsu", "sasuke-shokudo", "hamabe-kanaya"]},
+{"k": "zone", "key": "1.mid", "label": "특산품·카페·구경", "def": ["shop-futtsu-kagemaru"], "opts": ["hamakanaya-port", "cafe-non-cafe-gallery", "cafe-minamitei-kanaya", "hota-shogakko", "futtsu-tower", "shop-futtsu-kagemaru", "shop-shirai-nori", "cafe-michinoeki-umakuta", "cafe-hachimitsu-koubou"]},
+{"k": "place", "id": "satoyama-terrace", "label": "사우나", "short": "사토야마", "at": "14:30", "dur": 150, "anchor": true, "state": "예약 불필요"},
+{"k": "slot", "key": "1.dinner", "label": "저녁", "meal": "저녁", "def": "kamashin-kimitsu", "opts": ["kamashin-kimitsu", "jinbee-kimitsu", "iwashitei-kimitsu"]},
+{"k": "slot", "key": "1.mart", "label": "장보기", "def": "shop-odoya-kimitsu-nakajima", "opts": ["shop-odoya-kimitsu-nakajima"]},
+{"k": "stay", "id": "boso", "label": "숙소", "dur": 0, "state": "예약 완료"}],
+"plan": ["공항 출발이 30분 넘게 늦으면 특산품·구경부터 빼세요.", "공항에서 11시 30분 넘어 출발하면 이소네 점심 마감(14시)이 빠듯해요. 공항에서 먹고 사토야마로 바로 가세요.", "사스케와 하마베는 줄이 길면 마루토시나 이소네로 바꾸세요.", "사토야마는 21시까지 입장할 수 있어서 늦게 시작해도 괜찮아요. 대신 저녁이 밀려요."]},
+
+{"n": 2, "date": "2027-01-17", "wd": "일", "tab": "스소노", "en": "SUSONO / GOTEMBA", "photo": "aqualine", "title": "바다를 건너 후지산 고원으로", "lede": "아쿠아라인으로 도쿄만을 건너 후지산 남쪽으로 가요. 오늘 꼭 지킬 시각은 하나, 써멀클라임 13시 입장이에요.", "key": ["예약 확정", "13:00", "써멀클라임"], "jma": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=220000",
+"wx": [{"ko": "우미호타루", "p": [35.4636, 139.8755], "avg": "10° / 4°", "wet": "18%", "warn": "wind"}, {"ko": "스소노 · 써멀클라임", "p": [35.2819, 138.787], "avg": "3° / -5°", "wet": "28%", "warn": "ice"}],
+"spotH": "바다 위 휴게소와 초콜릿 공방", "spotP": "모두 선택이에요. 길이 막히면 바로 지나치고 13시 입장부터 지키세요.",
+"start": {"at": "07:30", "loc": "boso", "label": "체크아웃", "q": "숙소 출발 시각", "hint": "일요일 아쿠아라인은 13시 전에 지나야 800엔이에요"},
+"blocks": [
+{"k": "zone", "key": "2.sea", "label": "바다 건너는 길에", "def": ["umihotaru"], "opts": ["umihotaru"]},
+{"k": "slot", "key": "2.lunch", "label": "점심", "meal": "점심", "def": "shokujidokoro-susono", "opts": ["shokujidokoro-susono", "kintaro-gotemba", "kawashima-gotemba", "kyozanbo-suyama", "fukasawa-jurigi", "goryuan-sano", "unasho-susono"]},
+{"k": "zone", "key": "2.pre", "label": "입장 전에 여유가 있으면", "def": [], "opts": ["cafe-normandie-chocolat"]},
+{"k": "place", "id": "thermal-climb", "label": "사우나", "short": "써멀클라임", "at": "13:00", "dur": 300, "hard": true},
+{"k": "slot", "key": "2.dinner", "label": "저녁", "meal": "저녁", "def": "en-yoshino-honten", "opts": ["en-yoshino-honten", "shigenoya-gotemba", "meitetsu-saikan-gotemba", "shunsai-yamashiro-gotemba", "katsuei-gotemba"]},
+{"k": "slot", "key": "2.mart", "label": "장보기", "def": "shop-maxvalu-gotemba-higashitanaka", "opts": ["shop-maxvalu-gotemba-higashitanaka"]},
+{"k": "stay", "id": "noma", "label": "숙소", "dur": 0, "state": "예약 완료"}],
+"plan": ["아쿠아라인이 강풍으로 막히면 도쿄만 북쪽으로 돌아가야 해요. 바로 출발하고 우미호타루와 점심 대기를 모두 빼세요.", "11시 30분까지 식당에 앉지 못하면 편의점 식사로 바꾸고 써멀클라임으로 가세요.", "늦을 것 같으면 예약처에 먼저 연락하세요. 당일 취소는 전액이 청구돼요."]},
+
+{"n": 3, "date": "2027-01-18", "wd": "월", "tab": "후지·요코하마", "en": "GOTEMBA / YAMANAKAKO / YOKOHAMA", "photo": "nagaike", "title": "호숫가의 건축 사우나, 항구의 밤", "lede": "아침에는 과일 젤리와 아울렛, 낮에는 후지산 기슭의 스시. 호숫가 CYCL에서 풍경을 닫았다가 여는 사우나를 하고 요코하마로 내려가요.", "key": ["예약 예정", "14:00", "CYCL"], "jma": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=190000",
+"wx": [{"ko": "야마나카코", "p": [35.4127, 138.8948], "avg": "5° / -3°", "wet": "28%", "warn": "ice"}, {"ko": "요코하마", "p": [35.4476, 139.6411], "avg": "10° / 2°", "wet": "12%"}],
+"spotH": "후지산 아침과 요코하마 밤", "spotP": "후보가 가장 많은 날이에요. 오전에 한두 곳, 저녁 식사 뒤에 한 곳이면 충분해요.",
+"start": {"at": "08:50", "loc": "noma", "label": "체크아웃", "q": "숙소 출발 시각", "hint": "과일 젤리 가게가 9시에 열어요"},
+"blocks": [
+{"k": "zone", "key": "3.am", "label": "아울렛 열기 전에", "def": ["shop-farmers-gotemba", "cafe-frufull-gotemba"], "opts": ["shop-farmers-gotemba", "cafe-frufull-gotemba", "shop-yamazaki-seiniku"]},
+{"k": "slot", "key": "3.mall", "label": "오전", "def": "gotemba-outlet", "opts": ["gotemba-outlet", "cafe-toraya-kobo"]},
+{"k": "zone", "key": "3.sweet", "label": "점심 가기 전에", "def": [], "opts": ["cafe-idebok-gotemba-outlet", "cafe-fujino-delice"]},
+{"k": "slot", "key": "3.lunch", "label": "점심", "meal": "점심", "def": "sentaro-fujiyoshida", "opts": ["sentaro-fujiyoshida", "kosaku-yamanakako", "sendeya-yamanakako", "numazu-uogashi-gotemba-outlet", "kaneko-hannosuke-gotemba", "sawayaka-gotemba-outlet"]},
+{"k": "zone", "key": "3.lake", "label": "CYCL 가기 전에", "def": [], "opts": ["shop-michinoeki-subashiri", "nagaike-park", "panorama-dai"]},
+{"k": "place", "id": "cycl", "label": "사우나", "short": "CYCL", "at": "14:00", "dur": 150, "anchor": true, "state": "예약 예정", "stateC": "cond"},
+{"k": "stay", "id": "omo5", "label": "체크인·주차", "dur": 25, "state": "예약 완료"},
+{"k": "zone", "key": "3.pre", "label": "저녁 먹기 전에", "walk": true, "def": [], "opts": ["cafe-jukeihanten-baiten"]},
+{"k": "slot", "key": "3.dinner", "label": "저녁", "meal": "저녁", "walk": true, "def": "saikoh-shinkan-yokohama", "opts": ["saikoh-shinkan-yokohama", "katsuretsuan-bashamichi", "dohatsu-honkan-yokohama", "keitokuchin-honten-yokohama", "ootaki-yakiniku-bashamichi", "chongqing-hanten-shinkan", "seifuro-yokohama", "maruwa-kannai"]},
+{"k": "zone", "key": "3.night", "label": "디저트·야경·마트", "walk": true, "def": ["osanbashi"], "opts": ["cafe-youcha-chukagai", "cafe-bashamichi-jubankan", "shop-rincos-bashamichi", "akarenga", "osanbashi"]},
+{"k": "place", "id": "omo5", "label": "숙소", "name": "숙소로 돌아가기", "walk": true, "dur": 0}],
+"plan": ["길이 얼거나 눈이 오면 파노라마다이는 빼고, 평지인 나가이케 친수공원만 들르세요.", "CYCL에 늦을 것 같으면 센타로 대신 아울렛이나 야마나카코에서 점심을 먹으세요.", "사이코 신칸은 20시까지 들어가야 해요. OMO5에 19시 10분 넘어 도착하면 카츠레츠안, 케이토쿠친 본점, 오타키로 바꾸세요.", "OMO5 주차장은 23시 30분에 닫혀요. 차 높이가 2.05m를 넘으면 오산바시 주차장을 쓰세요."]},
+
+{"n": 4, "date": "2027-01-19", "wd": "화", "tab": "가와사키·도쿄", "en": "KAWASAKI / TOKYO", "photo": "skyroof", "title": "도시의 사우나, 엄씨가 준비하는 오후", "lede": "가와사키 사우나하우스에서 오전을 보내고, 오후는 엄씨가 준비해요. 저녁에는 시부야 스카이에서 야경을 봐요.", "key": ["사우나", "3시간", "사우나하우스"], "jma": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000",
+"wx": [{"ko": "가와사키", "p": [35.5277, 139.6972], "avg": "10° / 2°", "wet": "12%"}, {"ko": "시부야", "p": [35.6556, 139.7006], "avg": "10° / 1°", "wet": "10%"}],
+"spotH": "엄씨 참고용 도쿄", "spotP": "쓸지 말지는 엄씨 마음이에요. 오모테산도와 시부야의 건축, 디저트, 쇼핑을 모아 뒀어요.",
+"start": {"at": "08:00", "loc": "omo5", "label": "체크아웃", "q": "숙소 출발 시각", "hint": "OMO5 주차장은 06:45부터 나갈 수 있어요"},
+"blocks": [
+{"k": "place", "id": "saunahouse", "label": "사우나", "short": "사우나하우스", "at": "09:00", "dur": 180, "anchor": true, "state": "당일 입장"},
+{"k": "free", "label": "엄씨가 준비하는 도쿄 오후 일정", "sub": "세부 구성 당일 공개", "text": "식사, 관광, 이동까지 엄씨에게 맡겨요.", "req": ["사모모", "몬자야키"], "until": "18:00", "endLoc": "shibuya-sky"},
+{"k": "place", "id": "shibuya-sky", "label": "야경", "dur": 80, "tl": "저녁", "state": "예매 예정", "stateC": "cond", "text": "입장 시각은 아직 정하지 않았어요. 1월 5일 0시부터 예매할 수 있어요."},
+{"k": "stay", "id": "illi", "label": "숙소", "dur": 0, "tl": "밤", "state": "예약 완료"}],
+"plan": ["시부야 스카이는 바람이 강하면 옥상을 닫아요. 실내 전망만 볼 수도 있으니 당일 공지를 확인하세요.", "오늘은 차를 반납하지 않아요. 도심에서는 한곳에 세우고 걷거나 전철을 타는 편이 빨라요."]},
+
+{"n": 5, "date": "2027-01-20", "wd": "수", "tab": "시부야·나리타", "en": "SHIBUYA / NARITA", "photo": "shibuya", "title": "아침 사우나를 마치고 공항으로", "lede": "문을 여는 8시에 시부야 사우나스로 가요. 점심과 쇼핑은 각자 자유롭게, 12시 30분에는 모두 차로 모여요.", "key": ["공항 마감", "15:30", "터미널 도착"], "jma": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=120000",
+"wx": [{"ko": "시부야", "p": [35.6556, 139.7006], "avg": "10° / 1°", "wet": "10%"}, {"ko": "나리타", "p": [35.7775, 140.3865], "avg": "10° / 1°", "wet": "20%"}],
+"spotH": "시부야에서 남은 시간", "spotP": "집결까지 75분이에요. 로프트와 빵집은 걸어서 10분 안쪽이에요.",
+"start": {"at": "07:20", "loc": "illi", "label": "체크아웃", "q": "숙소 출발 시각", "hint": "8시 개점에 맞춘 시각이에요"},
+"blocks": [
+{"k": "place", "id": "shibuya-saunas", "label": "사우나", "short": "시부야 사우나스", "at": "08:00", "dur": 180, "anchor": true, "state": "당일 입장", "text": "남성은 10:30까지예요. 더 있으면 1시간에 800엔이 붙어요."},
+{"k": "slot", "key": "5.lunch", "label": "점심", "meal": "점심", "walk": true, "def": "ito-tonkatsu-shibuya-fukuras", "opts": ["ito-tonkatsu-shibuya-fukuras", "sakura-shibuya-jinnan", "tarekatsu-shibuya", "uobei-dogenzaka", "uogashi-nihonichi-dogenzaka", "togoshiya-dogenzaka", "gonbee-shibuya-chikagai", "midori-sushi-shibuya"]},
+{"k": "zone", "key": "5.free", "label": "쇼핑·빵 포장", "walk": true, "def": [], "opts": ["cafe-jean-francois-markcity", "cafe-junibun-bakery-shibuya", "shop-shibuya-loft", "cafe-echire-patisserie-shibuya"]},
+{"k": "gate", "id": "p-cerulean", "label": "전원 집결", "name": "주차장 집결", "short": "집결", "walk": true, "dur": 0, "until": "12:30", "limit": "12:45", "limitText": "12:45 출발 상한을 넘겨요", "text": "늦어도 12:45에는 출발해요."},
+{"k": "place", "id": "rental", "label": "주유·반납·셔틀", "dur": 60, "text": "영업소가 정해지면 시간을 다시 맞추세요."},
+{"k": "place", "id": "narita", "label": "공항 터미널 도착", "dur": 0, "deadline": "15:30", "text": "터미널은 항공권에서 확인하세요."}],
+"plan": ["엄씨가 10시 30분에 먼저 나오면 연장료 800엔이 없어요. 11시까지 함께 있으면 800엔을 더 내요.", "12시 45분에 출발하면 공항 마감까지 15분밖에 안 남아요. 되도록 12시 30분에 바로 출발하세요.", "아침에 도로 정보를 보고 막히면 집결을 12시로 당기세요.", "11시 40분까지 식당에 앉지 못하면 오니기리나 빵을 포장하세요.", "공항에는 차로 가요. 렌터카 반납이 있어서 나리타 익스프레스는 탈 수 없어요."]}
+]
+}
