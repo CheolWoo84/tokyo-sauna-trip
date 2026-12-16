@@ -279,13 +279,14 @@
   const who = w => w.length === 4 ? '넷이 나눔' : w.map(i => S.people[i]).join(', ') + (w.length === 1 ? ' 몫' : ' 나눔');
   function vBudget() {
     const sum = S.exp.reduce((a, e) => a + toW(e), 0), stay = CONFIG.stays.reduce((a, s) => a + s.won, 0), tr = settle(balance());
-    let h = '<header class="vh"><h1>경비</h1><p>실제로 쓴 돈만 적어요. 누가 누구에게 얼마를 보내면 되는지 계산해요.</p></header><div class="total"><small>지금까지 기록한 돈</small><b>' + won(sum) + '</b><span>' + S.exp.length + '건</span><p>숙박비 ' + won(stay) + '(1인 ' + won(stay / 4) + ')은 정산이 끝나서 여기에 넣지 않았어요.</p></div>';
+    let h = '<header class="vh"><h1>경비</h1><p>실제로 쓴 돈만 적어요. 누가 누구에게 얼마를 보내면 되는지 계산해요.</p></header><div class="total"><small>지금까지 쓴 돈 · 4인 합계</small><b>' + won(stay + sum) + '</b><span>숙박비 ' + won(stay) + ' · 그 외 ' + won(sum) + '</span><p>숙박비는 1인 ' + won(stay / 4) + '씩 정산이 끝났어요. 아래 정산에는 그 외 쓴 돈만 들어가요.</p></div>';
     h += '<form class="exp" data-form="exp"><label class="fld wide">어디에 썼나요<input name="name" required maxlength="40" placeholder="예: 주유"></label><label class="fld">금액<input name="amt" type="number" inputmode="decimal" min="1" step="any" required></label><label class="fld">통화<select name="cur"><option value="JPY">엔</option><option value="KRW">원</option></select></label><label class="fld wide">낸 사람<select name="by">' + S.people.map((p, i) => '<option value="' + i + '">' + esc(p) + '</option>').join('') + '</select></label><fieldset class="wide who"><legend>함께 나눌 사람</legend>' + S.people.map((p, i) => '<label><input type="checkbox" name="w" value="' + i + '" checked><span>' + esc(p) + '</span></label>').join('') + '</fieldset><button class="btn solid wide">기록하기</button></form>';
+    const paid = CONFIG.stays.map(s => '<li><div><b>' + esc(s.ko) + '</b><span>숙박비 1/' + (15 + s.day) + ' · 정산 완료 · 1인 ' + won(s.won / 4) + '</span></div><b class="amt">' + won(s.won) + '</b></li>').join('');
     if (S.exp.length) {
       h += '<section class="note"><h2>정산</h2><ul>' + (tr.length ? tr.map(t => '<li>' + esc(S.people[t[0]]) + ' → ' + esc(S.people[t[1]]) + ' <b>' + won(t[2]) + '</b></li>').join('') : '<li>서로 보낼 돈이 없어요.</li>') + '</ul></section>';
       h += '<div class="acts"><button class="btn solid" data-act="sharexp">' + ic('share') + '일행에게 공유</button><button class="btn" data-act="copyexp">정산 내용 글로 복사</button></div><p class="soft">링크를 받은 사람이 ‘합치기’를 누르면 서로의 기록이 합쳐져요. 같은 기록은 두 번 들어가지 않아요. 새로 적은 뒤에는 다시 공유하세요.</p>';
-      h += '<h2 class="h2">쓴 내역</h2><ul class="legs">' + S.exp.map(e => '<li><div><b>' + esc(e.name) + '</b><span>' + esc(S.people[e.by]) + ' 결제 · ' + esc(who(e.w)) + '</span></div><b class="amt">' + (e.cur === 'JPY' ? yen(e.amt) : won(e.amt)) + '</b><button class="icb" data-act="delexp" data-v="' + e.id + '" aria-label="' + esc(e.name) + ' 지우기">' + ic('x') + '</button></li>').join('') + '</ul>';
-    } else h += '<p class="soft">아직 기록이 없어요. 렌터카나 주유비처럼 누가 먼저 낸 돈부터 적어 보세요.</p>';
+      h += '<h2 class="h2">쓴 내역</h2><ul class="legs">' + S.exp.map(e => '<li><div><b>' + esc(e.name) + '</b><span>' + esc(S.people[e.by]) + ' 결제 · ' + esc(who(e.w)) + '</span></div><b class="amt">' + (e.cur === 'JPY' ? yen(e.amt) : won(e.amt)) + '</b><button class="icb" data-act="delexp" data-v="' + e.id + '" aria-label="' + esc(e.name) + ' 지우기">' + ic('x') + '</button></li>').join('') + paid + '</ul>';
+    } else h += '<p class="soft">숙박비 말고는 아직 기록이 없어요. 렌터카나 주유비처럼 누가 먼저 낸 돈부터 적어 보세요.</p><h2 class="h2">쓴 내역</h2><ul class="legs">' + paid + '</ul>';
     h += '<details class="bg"><summary><b>이름·환율</b><span>100엔 = ' + (+(S.fx * 100).toFixed(2)) + '원</span></summary><div class="sets two">' + S.people.map((p, i) => '<label class="fld">' + (i + 1) + '번째 이름<input data-person="' + i + '" value="' + esc(p) + '" maxlength="12"></label>').join('') + '<label class="fld">100엔 환율(원)<input type="number" inputmode="decimal" step="any" data-set="fx" value="' + (+(S.fx * 100).toFixed(2)) + '"></label></div></details>';
     return h + '<p class="foot">' + (canSave ? '기록은 이 기기의 브라우저에 저장되고 자동으로 공유되지는 않아요. 카카오톡 안에서 열면 따로 저장되니, 링크는 늘 쓰던 크롬이나 사파리에서 여세요.' : '이 브라우저에서는 저장할 수 없어요. 창을 닫으면 기록이 사라져요.') + '</p>';
   }
@@ -300,8 +301,8 @@
     r.people.forEach((p, i) => { if (p && S.people[i] === CONFIG.people[i]) S.people[i] = p; });
   }
   function expText() {
-    const tr = settle(balance());
-    return 'JAPAN SAUNA TRIP 2027 경비\n' + S.exp.map(e => '· ' + e.name + ' ' + (e.cur === 'JPY' ? yen(e.amt) : won(e.amt)) + ' (' + S.people[e.by] + ' 결제, ' + who(e.w) + ')').join('\n') + '\n합계 ' + won(S.exp.reduce((a, e) => a + toW(e), 0)) + ' (100엔=' + (+(S.fx * 100).toFixed(2)) + '원)\n\n보낼 돈\n' + (tr.length ? tr.map(t => S.people[t[0]] + ' → ' + S.people[t[1]] + ' ' + won(t[2])).join('\n') : '없음');
+    const tr = settle(balance()), stay = CONFIG.stays.reduce((a, s) => a + s.won, 0);
+    return 'JAPAN SAUNA TRIP 2027 경비\n' + CONFIG.stays.map(s => '· 숙박 ' + s.ko + ' ' + won(s.won) + ' (정산 완료)').join('\n') + '\n' + S.exp.map(e => '· ' + e.name + ' ' + (e.cur === 'JPY' ? yen(e.amt) : won(e.amt)) + ' (' + S.people[e.by] + ' 결제, ' + who(e.w) + ')').join('\n') + '\n합계 ' + won(stay + S.exp.reduce((a, e) => a + toW(e), 0)) + ' (100엔=' + (+(S.fx * 100).toFixed(2)) + '원)\n\n보낼 돈\n' + (tr.length ? tr.map(t => S.people[t[0]] + ' → ' + S.people[t[1]] + ' ' + won(t[2])).join('\n') : '없음');
   }
   const copy = (t, msg) => navigator.clipboard ? navigator.clipboard.writeText(t).then(() => toast(msg), () => prompt('아래 내용을 복사하세요', t)) : prompt('아래 내용을 복사하세요', t);
   function settle(b) {
@@ -441,5 +442,5 @@
   const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), td = DAYS.find(d => d.date === today); if (td) { S.day = td.n; S.tab = 'schedule'; }
   render(true); readShare(); loadWx(); addEventListener('hashchange', readShare);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
-  window.__trip = { compute, S: () => S, P, CONFIG, DATA, settle, balance, expLink, shareLink, applyShare, render, bad };
+  window.__trip = { compute, S: () => S, P, CONFIG, DATA, settle, balance, expText, expLink, shareLink, applyShare, render, bad };
 })();
