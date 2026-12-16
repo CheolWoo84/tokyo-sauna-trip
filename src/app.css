@@ -143,6 +143,7 @@ h2[tabindex]:focus{outline:none}
 .cover{position:relative;margin:0;background:var(--soft)}
 .cover img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .cover figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;background:rgba(20,30,26,.7);padding:1px 8px;border-radius:99px}
+.cover .pn{position:absolute;left:8px;top:8px;font-size:12px;line-height:1.6;color:#fff;background:rgba(20,30,26,.78);padding:1px 8px;border-radius:5px}.om .cover .pn{left:0;right:0;top:auto;bottom:0;border-radius:0;font-size:10.5px;padding:1px 4px;text-align:center}
 .cover figcaption a{color:#fff;text-decoration:none}
 .cover.type{aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;padding:14px 20px;overflow:hidden}
 .cover.type span{font:600 clamp(25px,7.800vw,36px)/1.25 var(--jp);text-align:center;letter-spacing:.04em;word-break:normal}

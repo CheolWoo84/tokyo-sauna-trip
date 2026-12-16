@@ -115,7 +115,7 @@
   const PH = DATA.photos;
   function cover(p, big) {
     const ph = PH[p.photo || p.id];
-    if (ph) return '<figure class="cover"><img src="img/' + esc(ph.img) + '" alt="' + esc(ph.alt || p.ko) + '" loading="lazy" width="800" height="600">' + (big ? '<figcaption><a href="' + safeUrl(ph.page) + '" target="_blank" rel="noopener">사진 ' + esc(ph.author) + ' / ' + esc(ph.license) + '</a></figcaption>' : '') + '</figure>';
+    if (ph) return '<figure class="cover"><img src="img/' + esc(ph.img) + '" alt="' + esc(ph.alt || p.ko) + '" loading="lazy" width="800" height="600">' + (ph.note ? '<span class="pn">사진: ' + esc(ph.note) + '</span>' : '') + (big ? '<figcaption><a href="' + safeUrl(ph.page) + '" target="_blank" rel="noopener">사진 ' + esc(ph.author) + ' / ' + esc(ph.license) + '</a></figcaption>' : '') + '</figure>';
     return '<div class="cover type g-' + esc(CONFIG.genreTone[p.genre] || 'a') + '" aria-hidden="true"><span lang="ja">' + esc(CONFIG.mark[p.id] || (p.ja || p.ko).split(/[ 　]/)[0]) + '</span><i>' + esc(p.genre || '') + '</i></div>';
   }
   const STAT = { pick: ['추천', 'pick'], ok: ['후보', ''], cond: ['조건부', 'cond'], hold: ['보류', 'hold'], drop: ['제외', 'hold'] };
