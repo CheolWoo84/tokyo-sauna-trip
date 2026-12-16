@@ -219,7 +219,7 @@ details[open].rest summary::after,details[open].ver summary::after{content:"접�
 .bg li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:15px;line-height:1.45}
 .bg li small{display:block;font-size:12.500px;font-weight:400;color:var(--ink2)}.bg li>b{text-align:right;white-space:nowrap}
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px}
-.exp .wide{grid-column:1/-1}.exp .btn{margin-top:16px}
+.total+.exp{margin-top:16px}.exp .wide{grid-column:1/-1}.who{border:0;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.who legend{font-size:13.5px;color:var(--ink2);padding:0 0 5px}.who label{position:relative}.who input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}.who span{display:flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink2)}.who input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}.who input:focus-visible+span{outline:3px solid var(--sand);outline-offset:2px}.sets.two{grid-template-columns:1fr 1fr}.exp .btn{margin-top:16px}
 .amt{white-space:nowrap}
 
 /* 상세 시트 */
@@ -312,14 +312,6 @@ const CONFIG={
 {"id": "illi", "ko": "illi Aest 03", "mapq": "五反田駅", "lat": 35.627762, "lon": 139.726425}
 ],
 "parkFor": {"satoyama-terrace": "p-satoyama", "futtsu-tower": "p-futtsu-3", "umihotaru": "p-umihotaru", "thermal-climb": "p-thermal", "gotemba-outlet": "p-gotemba-outlet", "panorama-dai": "p-panorama-dai", "cycl": "p-cycl", "omo5": "p-kitanaka", "osanbashi": "p-osanbashi", "saunahouse": "p-times-cinepit", "shibuya-sky": "p-cerulean", "shibuya-saunas": "p-cerulean"},
-"parkCost": [
-{"ko": "요코하마 1박(1/18–19)", "yen": 3600, "note": "기타나카 노트, 평일 상한 1,800엔 × 2"},
-{"ko": "가와사키 치네피트", "yen": 300, "note": "사우나하우스 할인 5시간"},
-{"ko": "1/19 도쿄 오후", "yen": null, "note": "동선이 정해지지 않았어요"},
-{"ko": "1/19 고탄다 1박", "yen": null, "note": "숙소 예약서 확인 필요"},
-{"ko": "시부야 세룰리안 타워", "day": 5, "from": "shibuya-saunas", "to": "p-cerulean", "unit": 30, "rate": 500, "cap": 4000, "note": "일정의 주차 시간으로 계산"}
-],
-"meals4": ["1/19 점심 · 엄씨 일정", "1/19 저녁 · 엄씨 일정"],
 "genreTone": {"붕장어": "d", "전갱이": "d", "해산물": "d", "야키니쿠": "e", "이자카야": "e", "소바": "c", "장어": "e", "가정식": "c", "중화": "e", "돈카츠": "c", "일식": "a", "스시": "d", "향토요리": "c", "텐동": "c", "함박": "e", "광둥요리": "e", "쓰촨요리": "e", "오니기리": "a", "카츠동": "c", "생선 정식": "d", "몬자야키": "e", "디저트": "c", "카페": "a", "베이커리": "c", "소프트크림": "a", "특산품": "a", "마트": "a", "쇼핑": "d", "건축": "b", "자연": "b", "전망": "b", "산책": "b", "혼욕 사우나": "b", "남녀 분리 사우나": "b"},
 "mark": {"hamabe-kanaya":"はまべ","marutoshi-hagiu":"まるとし","daisada-futtsu":"大定","kanaya-shokujidokoro-unconfirmed":"かなや","kamashin-kimitsu":"かましん","jinbee-kimitsu":"じんべえ","unasho-susono":"うな匠","shokujidokoro-susono":"すその","fukasawa-jurigi":"ふかさわ","shigenoya-gotemba":"茂乃家","en-yoshino-honten":"enよしの","katsuei-gotemba":"かつ榮","shunsai-yamashiro-gotemba":"やま城","kintaro-gotemba":"金太郎","kawashima-gotemba":"川島","sentaro-fujiyoshida":"千太郎","kosaku-yamanakako":"小作","sendeya-yamanakako":"せんでゃー","kaneko-hannosuke-gotemba":"金子半之助","keitokuchin-honten-yokohama":"景徳鎮","maruwa-kannai":"丸和","ootaki-yakiniku-bashamichi":"大滝","ito-tonkatsu-shibuya-fukuras":"伊とう","gonbee-shibuya-chikagai":"権米衛","tarekatsu-shibuya":"タレカツ","sakura-shibuya-jinnan":"神楽坂さくら","midori-sushi-shibuya":"美登利","uogashi-nihonichi-dogenzaka":"魚がし日本一","togoshiya-dogenzaka":"戸越屋","takeda-kaihin-shokudo":"たけだ","moheji-souhonten-tsukishima":"もへじ","kura-monja-tsukishima":"蔵","kondo-honten-tsukishima":"こんどう","koboreya-enishi-tsukishima":"こぼれや","moheji-shibuya-scramble-square":"もへじ","okoge-shibuya":"おこげ","cafe-hachimitsu-koubou":"はちみつ工房","cafe-non-cafe-gallery":"NON Café","cafe-fujino-delice":"フジノデリス","cafe-frufull-gotemba":"フルフール","cafe-normandie-chocolat":"Normandie","cafe-youcha-chukagai":"優茶","cafe-pierre-herme-aoyama":"Pierre Hermé","cafe-bread-espresso-omotesando":"パンと","cafe-amam-dacotan-omotesando":"AMAM DACOTAN","cafe-junibun-bakery-shibuya":"ジュウニブン","cafe-jean-francois-markcity":"JEAN FRANÇOIS","cafe-echire-patisserie-shibuya":"エシレ","shop-maxvalu-gotemba-higashitanaka":"マックスバリュ","shop-samomo-omotesando":"samomo","satoyama-terrace":"SATOYAMA TERRACE","thermal-climb":"THERMAL CLIMB","saunahouse":"saunahouse","hamakanaya-port":"浜金谷港","panorama-dai":"パノラマ台"},
 "foodIntro": {
@@ -435,7 +427,7 @@ const CONFIG={
 
   /* ---------- 상태 ---------- */
   const fresh = () => {
-    const s = { day: 1, tab: 'schedule', pick: {}, zone: {}, dur: {}, start: {}, fx: CONFIG.fx, snack: 2000, meal: 2000, ext: true, people: CONFIG.people.slice(), exp: [], addr: {}, fMeal: 'all', fGenre: 'all', sGenre: 'all' };
+    const s = { day: 1, tab: 'schedule', pick: {}, zone: {}, dur: {}, start: {}, fx: CONFIG.fx, people: CONFIG.people.slice(), exp: [], gone: [], addr: {}, fMeal: 'all', fGenre: 'all', sGenre: 'all' };
     DAYS.forEach(d => { s.start[d.n] = d.start.at; d.blocks.forEach(b => { if (b.k === 'slot') s.pick[b.key] = b.def; if (b.k === 'zone') s.zone[b.key] = (b.def || []).slice(); }); });
     return s;
   };
@@ -444,6 +436,7 @@ const CONFIG={
     try {
       const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!o) return;
       S = Object.assign(S, o, { pick: clean(Object.assign(S.pick, o.pick)), zone: cleanZ(Object.assign(S.zone, o.zone)), start: Object.assign(S.start, o.start) });
+      S.exp = (Array.isArray(S.exp) ? S.exp : []).map(cleanExp).filter(Boolean); if (!Array.isArray(S.gone)) S.gone = [];
     } catch (e) { canSave = false; }
   }
   const slotOf = key => { for (const d of DAYS) for (const b of d.blocks) if (b.key === key) return { d, b }; return null; };
@@ -676,37 +669,51 @@ const CONFIG={
     const pk = DATA.places.filter(p => p.cat === 'parking' && p.days.includes(S.day));
     return dayTabs() + '<header class="vh"><h1>' + esc(d.tab) + ' 이동</h1><p>운전은 엄씨가 맡고, 오리가 보조해요. 일정에서 고른 장소가 그대로 반영돼요.</p></header>' + routeMap(c) + '<div class="acts">' + ext(fullRoute(d, c), '전체 동선 구글맵으로 열기', 'btn solid') + '</div>' +
       (legs.length ? '<h2 class="h2">구간별 길찾기</h2><ul class="legs">' + legs.map(r => '<li><div><b>' + esc(P[r.from].ko) + ' → ' + esc(P[r.to].ko) + '</b><span>' + (r.mode === 'walk' ? '도보 ' : '차로 ') + '약 ' + dur(r.min) + (r.km ? ' · ' + r.km.toFixed(1) + 'km' : '') + '</span></div>' + ext(dirUrl(r.to, r.from, r.mode), '길찾기', 'lnk') + '</li>').join('') + '</ul>' : '') +
+      '<h2 class="h2">통행료 예상</h2><ul class="legs">' + DATA.tolls.filter(x => x.leg.startsWith('1/' + (15 + S.day) + ' ')).map(x => '<li><div><b>' + esc(x.leg.replace(/^\S+ /, '')) + '</b><span>' + esc(x.basis) + '</span></div><b class="amt">' + yen(x.yen) + '</b></li>').join('') + '</ul>' +
       '<h2 class="h2">주차장</h2>' + (pk.length ? '<div class="grid two">' + pk.map(p => '<article class="stay"><h3>' + esc(p.ko) + '</h3><p class="ja" lang="ja">' + esc(p.ja) + '</p><p>' + esc(p.desc) + '</p><dl class="kv"><div><dt>요금</dt><dd>' + esc(p.feeText || '미확인') + '</dd></div><div><dt>높이·크기</dt><dd>' + esc([p.height && '높이 ' + p.height, p.width && '폭 ' + p.width, p.length && '길이 ' + p.length].filter(Boolean).join(' · ') || '확인 필요') + '</dd></div></dl>' + (p.caution ? '<p class="cau">' + ic('alert') + '<span>' + esc(p.caution) + '</span></p>' : '') + '<div class="rowb">' + ext(dirUrl(p.id), '주차장으로 안내', 'btn solid') + (p.forId && P[p.forId] ? ext(dirUrl(p.forId, p.id, 'walk'), '주차 후 도보') : '') + '</div></article>').join('') + '</div>' : '<p class="soft">이날은 각 시설의 주차장을 이용해요. 장소 상세에서 주차 정보를 확인하세요.</p>') +
       '<section class="note"><h2>겨울 운전 준비</h2><ul>' + CONFIG.winter.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><div class="rowb">' + ext('https://www.jartic.or.jp/', '도로 교통정보') + ext('https://www.drivetraffic.jp/', '고속도로 통제') + '</div></section>';
   }
 
-  /* ---------- 화면: 경비 ---------- */
-  function autoCost() {
-    const R = [], add = (g, k, y, st, sh, note) => R.push({ g, k, y, st, sh, note });
-    CONFIG.stays.forEach(s => R.push({ g: '숙박', k: s.ko, w: s.won / 4, st: '완료', sh: '공동 ÷4' }));
-    DATA.places.filter(p => p.cat === 'sauna').sort((a, b) => a.days[0] - b.days[0]).forEach(p => add('사우나', p.ko, CONFIG.sauna[p.id].yen, CONFIG.sauna[p.id].pay, '개인'));
-    DAYS.forEach(d => d.blocks.forEach(b => { if (b.k === 'slot' && b.meal) { const p = P[S.pick[b.key]], has = p && p.budget && p.budget[0] != null; add('식사', '1/' + (15 + d.n) + ' ' + b.meal + (p ? ' · ' + p.ko : ''), has ? (p.budget[0] + (p.budget[1] || p.budget[0])) / 2 : S.meal, '예정', '개인', has ? '고른 식당 예산의 중간값' : '기본 식비'); } }));
-    CONFIG.meals4.forEach(k => add('식사', k, S.meal, '예정', '개인', '기본 식비'));
-    add('간식·카페', '5일 × ' + yen(S.snack), S.snack * 5, '예정', '개인');
-    add('관광', P['shibuya-sky'].ko, P['shibuya-sky'].budget[0], '예매 예정', '개인', '온라인 성인, 15시 이후 입장');
-    CONFIG.parkCost.forEach(x => { let y = x.yen; if (x.day) { const c = compute(x.day), a = c.park[x.from], z = c.park[x.to]; if (a && z) y = Math.min(x.cap, Math.ceil((z[1] - a[0] + 10) / x.unit) * x.rate); } add('주차', x.ko, y == null ? null : y / 4, '예정', '공동 ÷4', x.note); });
-    DATA.tolls.forEach(x => add('통행료', x.leg, x.yen == null ? null : x.yen / 4, '예정', '공동 ÷4', x.basis));
-    return R;
+  /* ---------- 화면: 경비 (실제로 쓴 돈만) ---------- */
+  const toW = e => e.cur === 'JPY' ? e.amt * S.fx : e.amt;
+  const newId = () => Math.random().toString(36).slice(2, 9);
+  const ALL = [0, 1, 2, 3];
+  function cleanExp(e) {
+    if (!e || !(+e.amt > 0) || !isFinite(+e.amt)) return null;
+    const by = ALL.includes(+e.by) ? +e.by : 0;
+    let w = Array.isArray(e.w) ? ALL.filter(i => e.w.includes(i)) : e.kind === 'me' ? [by] : ALL.slice();
+    if (!w.length) w = ALL.slice();
+    return { id: /^[\w-]{1,20}$/.test(e.id || '') ? e.id : newId(), name: String(e.name || '이름 없음').slice(0, 40), amt: +e.amt, cur: e.cur === 'KRW' ? 'KRW' : 'JPY', by, w };
   }
+  const balance = () => S.people.map((_, i) => S.exp.reduce((a, e) => a + (e.by === i ? toW(e) : 0) - (e.w.includes(i) ? toW(e) / e.w.length : 0), 0));
+  const who = w => w.length === 4 ? '넷이 나눔' : w.map(i => S.people[i]).join(', ') + (w.length === 1 ? ' 몫' : ' 나눔');
   function vBudget() {
-    const A = autoCost(), fx = S.fx, val = r => r.w != null ? r.w : r.y == null ? 0 : r.y * fx;
-    const gs = [...new Set(A.map(r => r.g))], done = A.filter(r => r.st === '완료').reduce((a, r) => a + val(r), 0), tot = A.reduce((a, r) => a + val(r), 0);
-    const toW = e => e.cur === 'JPY' ? e.amt * fx : e.amt, sh = S.exp.filter(e => e.kind === 'all'), spent = S.exp.reduce((a, e) => a + (e.kind === 'all' ? toW(e) : 0), 0);
-    const bal = S.people.map((_, i) => sh.reduce((a, e) => a + (e.by === i ? toW(e) : 0) - toW(e) / 4, 0)), tr = settle(bal);
-    let h = '<header class="vh"><h1>경비</h1><p>일정에서 고른 식당과 주차 시간이 자동으로 반영돼요.</p></header><div class="total"><small>1인 예상 합계</small><b>' + won(tot) + '</b><div class="bar"><i style="width:' + (tot ? done / tot * 100 : 0).toFixed(1) + '%"></i></div><span>정산 완료 ' + won(done) + ' · 앞으로 ' + won(tot - done) + '</span><p>항공권, 렌터카와 보험, 주유, 쇼핑은 금액이 정해지지 않아 빠져 있어요. 아래에 직접 입력하세요.</p></div>';
-    h += '<div class="sets"><label class="fld">100엔 환율(원)<input type="number" inputmode="decimal" data-set="fx" value="' + (+(fx * 100).toFixed(2)) + '"></label><label class="fld">기본 식비(엔)<input type="number" inputmode="numeric" data-set="meal" value="' + S.meal + '"></label><label class="fld">하루 간식(엔)<input type="number" inputmode="numeric" data-set="snack" value="' + S.snack + '"></label></div>';
-    h += gs.map(g => { const rs = A.filter(r => r.g === g), s = rs.reduce((a, r) => a + val(r), 0); return '<details class="bg"><summary><b>' + g + '</b><span>' + won(s) + '</span></summary><ul>' + rs.map(r => '<li><div>' + esc(r.k) + '<small>' + esc([r.st, r.sh, r.note].filter(Boolean).join(' · ')) + '</small></div><b>' + (r.w != null ? won(r.w) : r.y == null ? '미정' : won(r.y * fx) + '<small>' + yen(r.y) + '</small>') + '</b></li>').join('') + '</ul></details>'; }).join('');
-    h += '<h2 class="h2">쓴 돈 기록하고 나누기</h2><form class="exp" data-form="exp"><label class="fld wide">내용<input name="name" required maxlength="40" placeholder="예: 주유"></label><label class="fld">금액<input name="amt" type="number" inputmode="decimal" min="1" required></label><label class="fld">통화<select name="cur"><option value="JPY">엔</option><option value="KRW">원</option></select></label><label class="fld">낸 사람<select name="by">' + S.people.map((p, i) => '<option value="' + i + '">' + esc(p) + '</option>').join('') + '</select></label><label class="fld">나누기<select name="kind"><option value="all">넷이 똑같이</option><option value="me">개인 지출</option></select></label><button class="btn solid wide">기록하기</button></form>';
-    h += S.exp.length ? '<ul class="legs">' + S.exp.map((e, i) => '<li><div><b>' + esc(e.name) + '</b><span>' + esc(S.people[e.by]) + ' · ' + (e.kind === 'all' ? '넷이 나눔' : '개인 지출') + '</span></div><b class="amt">' + (e.cur === 'JPY' ? yen(e.amt) : won(e.amt)) + '</b><button class="icb" data-act="delexp" data-v="' + i + '" aria-label="' + esc(e.name) + ' 지우기">' + ic('x') + '</button></li>').join('') + '</ul>' : '<p class="soft">아직 기록이 없어요. 주유비나 장본 금액을 넣으면 누가 얼마를 보내면 되는지 계산해요.</p>';
-    if (sh.length) h += '<section class="note"><h2>공동 경비 정산</h2><p>합계 ' + won(spent) + ' · 1인 ' + won(spent / 4) + '</p><ul>' + (tr.length ? tr.map(t => '<li>' + esc(S.people[t[0]]) + ' → ' + esc(S.people[t[1]]) + ' <b>' + won(t[2]) + '</b></li>').join('') : '<li>보낼 돈이 없어요.</li>') + '</ul></section>';
-    h += '<details class="bg"><summary><b>이름 바꾸기</b><span>' + S.people.map(esc).join(', ') + '</span></summary><div class="sets">' + S.people.map((p, i) => '<label class="fld">' + (i + 1) + '번째<input data-person="' + i + '" value="' + esc(p) + '" maxlength="12"></label>').join('') + '</div></details>';
-    return h + '<p class="foot">' + (canSave ? '기록은 이 기기의 브라우저에만 저장돼요. 일행에게 자동으로 공유되지 않아요.' : '이 브라우저에서는 저장할 수 없어요. 창을 닫으면 기록이 사라져요.') + '</p>';
+    const sum = S.exp.reduce((a, e) => a + toW(e), 0), stay = CONFIG.stays.reduce((a, s) => a + s.won, 0), tr = settle(balance());
+    let h = '<header class="vh"><h1>경비</h1><p>실제로 쓴 돈만 적어요. 누가 누구에게 얼마를 보내면 되는지 계산해요.</p></header><div class="total"><small>지금까지 기록한 돈</small><b>' + won(sum) + '</b><span>' + S.exp.length + '건</span><p>숙박비 ' + won(stay) + '(1인 ' + won(stay / 4) + ')은 정산이 끝나서 여기에 넣지 않았어요.</p></div>';
+    h += '<form class="exp" data-form="exp"><label class="fld wide">어디에 썼나요<input name="name" required maxlength="40" placeholder="예: 주유"></label><label class="fld">금액<input name="amt" type="number" inputmode="decimal" min="1" step="any" required></label><label class="fld">통화<select name="cur"><option value="JPY">엔</option><option value="KRW">원</option></select></label><label class="fld wide">낸 사람<select name="by">' + S.people.map((p, i) => '<option value="' + i + '">' + esc(p) + '</option>').join('') + '</select></label><fieldset class="wide who"><legend>함께 나눌 사람</legend>' + S.people.map((p, i) => '<label><input type="checkbox" name="w" value="' + i + '" checked><span>' + esc(p) + '</span></label>').join('') + '</fieldset><button class="btn solid wide">기록하기</button></form>';
+    if (S.exp.length) {
+      h += '<section class="note"><h2>정산</h2><ul>' + (tr.length ? tr.map(t => '<li>' + esc(S.people[t[0]]) + ' → ' + esc(S.people[t[1]]) + ' <b>' + won(t[2]) + '</b></li>').join('') : '<li>서로 보낼 돈이 없어요.</li>') + '</ul></section>';
+      h += '<div class="acts"><button class="btn solid" data-act="sharexp">' + ic('share') + '일행에게 공유</button><button class="btn" data-act="copyexp">정산 내용 글로 복사</button></div><p class="soft">링크를 받은 사람이 ‘합치기’를 누르면 서로의 기록이 합쳐져요. 같은 기록은 두 번 들어가지 않아요. 새로 적은 뒤에는 다시 공유하세요.</p>';
+      h += '<h2 class="h2">쓴 내역</h2><ul class="legs">' + S.exp.map(e => '<li><div><b>' + esc(e.name) + '</b><span>' + esc(S.people[e.by]) + ' 결제 · ' + esc(who(e.w)) + '</span></div><b class="amt">' + (e.cur === 'JPY' ? yen(e.amt) : won(e.amt)) + '</b><button class="icb" data-act="delexp" data-v="' + e.id + '" aria-label="' + esc(e.name) + ' 지우기">' + ic('x') + '</button></li>').join('') + '</ul>';
+    } else h += '<p class="soft">아직 기록이 없어요. 렌터카나 주유비처럼 누가 먼저 낸 돈부터 적어 보세요.</p>';
+    h += '<details class="bg"><summary><b>이름·환율</b><span>100엔 = ' + (+(S.fx * 100).toFixed(2)) + '원</span></summary><div class="sets two">' + S.people.map((p, i) => '<label class="fld">' + (i + 1) + '번째 이름<input data-person="' + i + '" value="' + esc(p) + '" maxlength="12"></label>').join('') + '<label class="fld">100엔 환율(원)<input type="number" inputmode="decimal" step="any" data-set="fx" value="' + (+(S.fx * 100).toFixed(2)) + '"></label></div></details>';
+    return h + '<p class="foot">' + (canSave ? '기록은 이 기기의 브라우저에 저장되고 자동으로 공유되지는 않아요. 카카오톡 안에서 열면 따로 저장되니, 링크는 늘 쓰던 크롬이나 사파리에서 여세요.' : '이 브라우저에서는 저장할 수 없어요. 창을 닫으면 기록이 사라져요.') + '</p>';
   }
+  const enc64 = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const dec64 = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+  const expLink = () => location.href.split('#')[0] + '#e=' + enc64({ f: S.fx, p: S.people, x: S.gone, e: S.exp.map(e => [e.id, e.name, e.amt, e.cur === 'KRW' ? 1 : 0, e.by, e.w.join('')]) });
+  const readExp = o => ({ fx: +o.f > 0 ? +o.f : S.fx, people: Array.isArray(o.p) ? o.p.slice(0, 4).map(x => String(x).slice(0, 12)) : [], gone: (Array.isArray(o.x) ? o.x : []).filter(x => /^[\w-]{1,20}$/.test(x)), exp: (Array.isArray(o.e) ? o.e : []).map(a => Array.isArray(a) ? cleanExp({ id: a[0], name: a[1], amt: a[2], cur: a[3] ? 'KRW' : 'JPY', by: a[4], w: String(a[5]).split('').map(Number) }) : null).filter(Boolean) });
+  function mergeExp(r) {
+    S.gone = [...new Set(S.gone.concat(r.gone))]; const m = new Map(S.exp.map(e => [e.id, e]));
+    r.exp.forEach(e => { if (!m.has(e.id)) m.set(e.id, e); });
+    S.exp = [...m.values()].filter(e => !S.gone.includes(e.id)); S.fx = r.fx;
+    r.people.forEach((p, i) => { if (p && S.people[i] === CONFIG.people[i]) S.people[i] = p; });
+  }
+  function expText() {
+    const tr = settle(balance());
+    return 'JAPAN SAUNA TRIP 2027 경비\n' + S.exp.map(e => '· ' + e.name + ' ' + (e.cur === 'JPY' ? yen(e.amt) : won(e.amt)) + ' (' + S.people[e.by] + ' 결제, ' + who(e.w) + ')').join('\n') + '\n합계 ' + won(S.exp.reduce((a, e) => a + toW(e), 0)) + ' (100엔=' + (+(S.fx * 100).toFixed(2)) + '원)\n\n보낼 돈\n' + (tr.length ? tr.map(t => S.people[t[0]] + ' → ' + S.people[t[1]] + ' ' + won(t[2])).join('\n') : '없음');
+  }
+  const copy = (t, msg) => navigator.clipboard ? navigator.clipboard.writeText(t).then(() => toast(msg), () => prompt('아래 내용을 복사하세요', t)) : prompt('아래 내용을 복사하세요', t);
   function settle(b) {
     const D = [], C = [], o = []; b.forEach((v, i) => { if (v < -0.5) D.push([i, -v]); else if (v > 0.5) C.push([i, v]); });
     D.sort((x, y) => y[1] - x[1]); C.sort((x, y) => y[1] - x[1]);
@@ -767,6 +774,14 @@ const CONFIG={
     return location.href.split('#')[0] + '#s=' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function readShare() {
+    const me = /^#e=([\w-]+)$/.exec(location.hash);
+    if (me) {
+      try {
+        const r = readExp(dec64(me[1])), bar = $('#bar'), have = S.exp.map(e => e.id), n = r.exp.filter(e => !have.includes(e.id) && !S.gone.includes(e.id)).length;
+        bar.innerHTML = '<span>공유받은 경비 ' + r.exp.length + '건 중 ' + n + '건이 새 기록이에요. 내 기록은 그대로 두고 합쳐요.</span><button class="btn solid" data-act="mergeexp">합치기</button><button class="btn" data-act="noshare">무시</button>'; bar.hidden = false; bar._o = r;
+      } catch (e) { toast('공유 링크를 읽지 못했어요. 링크를 다시 받아 주세요.'); }
+      return;
+    }
     const m = /^#s=([\w-]+)$/.exec(location.hash); if (!m) return;
     try {
       const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))))), bar = $('#bar');
@@ -808,31 +823,35 @@ const CONFIG={
         if (s.b.k === 'slot') S.pick[a.key] = S.pick[a.key] === a.id ? 'none' : a.id;
         else { const z = S.zone[a.key] || [], i = z.indexOf(a.id); if (i < 0) z.push(a.id); else z.splice(i, 1); S.zone[a.key] = z; }
         const w1 = bad(compute(s.d.n)); render(); redraw();
-        toast(w1 > w0 ? '일정에 반영했어요. 늦는 구간이 있으니 시간표를 확인하세요.' : '일정과 경비에 반영했어요.'); break;
+        toast(w1 > w0 ? '일정에 반영했어요. 늦는 구간이 있으니 시간표를 확인하세요.' : '일정에 반영했어요.'); break;
       }
       case 'reset': { const f = fresh(), d = DAYS[S.day - 1]; S.start[d.n] = f.start[d.n]; d.blocks.forEach(x => { if (x.k === 'slot') S.pick[x.key] = f.pick[x.key]; if (x.k === 'zone') S.zone[x.key] = f.zone[x.key]; for (const k in S.dur) if (k.indexOf((x.key || x.id) + '/') === 0) delete S.dur[k]; }); render(); toast('이날 선택을 기본안으로 되돌렸어요.'); break; }
       case 'share': { const u = shareLink(); if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: 'JAPAN SAUNA TRIP 2027', url: u }).catch(() => { }); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => toast('공유 링크를 복사했어요.'), () => prompt('이 링크를 복사하세요', u)); else prompt('이 링크를 복사하세요', u); break; }
       case 'applyshare': applyShare($('#bar')._o); /* fallthrough */
       case 'noshare': $('#bar').hidden = true; history.replaceState(null, '', location.pathname + location.search); render(); break;
-      case 'delexp': S.exp.splice(+v, 1); render(); break;
+      case 'delexp': { const x = S.exp.find(e => e.id === v); if (x && confirm('‘' + x.name + '’ 기록을 지울까요?')) { S.exp = S.exp.filter(e => e.id !== v); S.gone.push(v); render(); } break; }
+      case 'sharexp': { const u = expLink(); if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: 'JAPAN SAUNA TRIP 2027 경비', url: u }).catch(() => { }); else copy(u, '경비 공유 링크를 복사했어요.'); break; }
+      case 'copyexp': copy(expText(), '정산 내용을 복사했어요.'); break;
+      case 'mergeexp': mergeExp($('#bar')._o); $('#bar').hidden = true; history.replaceState(null, '', location.pathname + location.search); S.tab = 'budget'; render(true); toast('경비 기록을 합쳤어요.'); break;
     }
   });
   document.addEventListener('change', e => {
     const t = e.target, a = t.dataset;
-    if (a.set) { const n = parseFloat(t.value); if (n > 0) S[a.set] = a.set === 'fx' ? n / 100 : n; render(); }
+    if (a.set) { const n = parseFloat(t.value); if (n > 0) S.fx = n / 100; render(); }
     else if (a.person != null) { S.people[+a.person] = t.value.trim() || CONFIG.people[+a.person]; render(); }
     else if (a.addr) { S.addr[a.addr] = t.value.trim(); render(); toast('이 기기에 저장했어요.'); }
   });
   document.addEventListener('submit', e => {
     if (e.target.dataset.form !== 'exp') return; e.preventDefault(); const f = new FormData(e.target), amt = parseFloat(f.get('amt')); if (!(amt > 0)) return;
-    S.exp.push({ name: String(f.get('name')).trim() || '이름 없음', amt, cur: f.get('cur'), by: +f.get('by'), kind: f.get('kind') }); render(); toast('기록했어요.');
+    const w = f.getAll('w').map(Number); if (!w.length) { toast('함께 나눌 사람을 한 명 이상 골라 주세요.'); return; }
+    S.exp.push(cleanExp({ name: String(f.get('name')).trim(), amt, cur: f.get('cur'), by: +f.get('by'), w })); render(); toast('기록했어요.');
   });
 
   load();
   const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), td = DAYS.find(d => d.date === today); if (td) { S.day = td.n; S.tab = 'schedule'; }
-  render(true); readShare(); loadWx();
+  render(true); readShare(); loadWx(); addEventListener('hashchange', readShare);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
-  window.__trip = { compute, S: () => S, P, CONFIG, DATA, settle, autoCost, shareLink, applyShare, render, bad };
+  window.__trip = { compute, S: () => S, P, CONFIG, DATA, settle, balance, expLink, shareLink, applyShare, render, bad };
 })();
 
 </script>
