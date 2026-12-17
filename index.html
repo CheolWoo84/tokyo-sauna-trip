@@ -39,7 +39,12 @@ h2[tabindex]:focus{outline:none}
 .days small{font-size:11.500px}
 .days b{display:block;font:600 25px/1.05 var(--latin);font-variant-numeric:lining-nums}
 .days span{display:block;font-size:11.500px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.days.six{grid-template-columns:repeat(6,1fr)}.days.six span{white-space:normal;word-break:keep-all;line-height:1.2;font-size:11px}.days.six button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.days b.al{font:700 16px/26px var(--serif)}
 .days [aria-pressed=true]{color:var(--paper);background:var(--forest)}
+.hero h1.ttl{font:600 50px/.95 var(--latin);margin-top:6px}
+.rmap.all polyline{stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round}.rmap.all text{font-size:25px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:6px;stroke-linejoin:round}.rmap.all circle{stroke-width:4}.rmap.all .sa{fill:var(--clay);stroke:#fff}.rmap.all .ot{fill:#fff;stroke:var(--forest)}.rmap.all figcaption i{display:inline-block;width:16px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}.rmap.all figcaption i.rd{width:11px;height:11px;border-radius:50%;background:var(--clay)}
+.ovl{display:grid;gap:14px}.ovd{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;overflow:hidden;color:var(--ink)}.ovh{display:flex;gap:14px;align-items:center;padding:14px}.ovh img{width:88px;height:88px;object-fit:cover;border-radius:10px;flex:none}.ovh small{display:block;font-size:13px;color:var(--ink2)}.ovh b{display:block;font:700 18px/1.4 var(--serif);margin-top:2px;word-break:keep-all}.ovh em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--clay);margin-top:3px}.ovr{display:block;padding:0 14px 10px}.ovr>span{display:grid;grid-template-columns:50px 1fr auto;gap:8px;align-items:baseline;border-top:1px solid var(--line);padding:8px 0;font-size:15px;line-height:1.45}.ovr i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:14px}.ovr b{font-weight:500}.ovr small{font-size:12.5px;color:var(--ink2)}.ovr .sa b{font-weight:700;color:var(--clay)}
+@media(min-width:900px){.ovl{grid-template-columns:1fr 1fr}.hero h1.ttl{font-size:88px}}
 
 /* 일정 표지 */
 .hero{position:relative;margin:0 -18px;background:var(--forest);color:#fff;overflow:hidden}
@@ -427,7 +432,7 @@ const CONFIG={
 
   /* ---------- 상태 ---------- */
   const fresh = () => {
-    const s = { day: 1, tab: 'schedule', pick: {}, zone: {}, dur: {}, start: {}, fx: CONFIG.fx, people: CONFIG.people.slice(), exp: [], gone: [], addr: {}, fMeal: 'all', fGenre: 'all', sGenre: 'all' };
+    const s = { day: 1, ov: true, tab: 'schedule', pick: {}, zone: {}, dur: {}, start: {}, fx: CONFIG.fx, people: CONFIG.people.slice(), exp: [], gone: [], addr: {}, fMeal: 'all', fGenre: 'all', sGenre: 'all' };
     DAYS.forEach(d => { s.start[d.n] = d.start.at; d.blocks.forEach(b => { if (b.k === 'slot') s.pick[b.key] = b.def; if (b.k === 'zone') s.zone[b.key] = (b.def || []).slice(); }); });
     return s;
   };
@@ -554,7 +559,7 @@ const CONFIG={
       (b ? '<div class="cf">' + impact(b.key, p.id) + pickBtn(b, p.id) + '</div>' : '') + '</article>';
   }
   const chips = (act, cur, list) => '<div class="chips" role="group">' + list.map(x => '<button data-act="' + act + '" data-v="' + esc(x[0]) + '" aria-pressed="' + (cur === x[0]) + '">' + esc(x[1]) + '</button>').join('') + '</div>';
-  const dayTabs = () => '<div class="days" role="group" aria-label="날짜">' + DAYS.map(d => '<button data-act="day" data-v="' + d.n + '" aria-pressed="' + (S.day === d.n) + '"><small>' + d.wd + '</small><b>' + d.date.slice(8) + '</b><span>' + esc(d.tab) + '</span></button>').join('') + '</div>';
+  const dayTabs = all => '<div class="days' + (all ? ' six' : '') + '" role="group" aria-label="날짜">' + (all ? '<button data-act="day" data-v="0" aria-pressed="' + S.ov + '"><small>5일</small><b class="al">전체</b><span>한눈에</span></button>' : '') + DAYS.map(d => '<button data-act="day" data-v="' + d.n + '" aria-pressed="' + (S.day === d.n && !(all && S.ov)) + '"><small>' + d.wd + '</small><b>' + d.date.slice(8) + '</b><span>' + esc(d.tab).replace('·', '·<wbr>') + '</span></button>').join('') + '</div>';
   const rank = { pick: 0, ok: 1, cond: 2, hold: 3, drop: 4 };
   const byRank = (a, b) => (rank[a.status] || 0) - (rank[b.status] || 0);
 
@@ -590,6 +595,37 @@ const CONFIG={
     const gr = []; pts.forEach((p, i) => { const g = gr.find(u => Math.hypot(u.x - p.xy[0], u.y - p.xy[1]) < 17 * k); if (g) g.n.push(i + 1); else gr.push({ x: p.xy[0], y: p.xy[1], n: [i + 1], b: p.b }); });
     const dots = gr.map(g => { const t = g.n.join('·'), bw = (g.n.length > 1 ? 9 + t.length * 5.4 : 19) * k, bh = 19 * k; return '<g><rect x="' + (g.x - bw / 2).toFixed(1) + '" y="' + (g.y - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="' + (bh / 2).toFixed(1) + '" class="' + (g.b.k === 'slot' || g.b.k === 'zone' ? 'opt' : 'fix') + '"/><text x="' + g.x.toFixed(1) + '" y="' + (g.y + 3.8 * k).toFixed(1) + '" font-size="' + (10.5 * k).toFixed(2) + '">' + t + '</text></g>'; }).join('');
     return '<figure class="rmap"><svg viewBox="' + vb + '" role="img" aria-label="' + esc('오늘 동선: ' + pts.map(p => p.ko).join(', ')) + '">' + '<g class="sea">' + CONFIG.sea.map(s => '<path d="' + s + '"/>').join('') + '</g><polyline points="' + pts.map(p => p.xy.map(v => v.toFixed(1)).join(',')).join(' ') + '" stroke-width="' + (2.600 * k).toFixed(2) + '"/>' + dots + '</svg><figcaption>' + pts.map((p, i) => '<span><b>' + (i + 1) + '</b>' + esc(p.ko) + '</span>').join('') + '</figcaption></figure>';
+  }
+
+  /* ---------- 화면: 전체 일정 ---------- */
+  const DC = ['#2F7D9A', '#3E7E5E', '#A87412', '#B0483F', '#6B5C8C'];
+  const OVL = [['narita', '나리타', -14, -14, 'end'], ['shibuya-saunas', '시부야·고탄다', -14, 0, 'end'], ['saunahouse', '가와사키', -14, 12, 'end'], ['omo5', '요코하마', -14, 18, 'end'], ['boso', '기미쓰', 16, 2, 'start'], ['satoyama-terrace', '훗쓰', 16, 20, 'start'], ['noma', '고텐바', 16, 14, 'start'], ['thermal-climb', '스소노', 4, 36, 'middle'], ['cycl', '야마나카코', 0, -18, 'middle']];
+  function allMap(cs) {
+    const lines = cs.map((c, i) => { const pts = []; c.rows.forEach(r => { if (r.type !== 'stop' || !r.p || r.p.lat == null) return; const s = px(P[locOf(r.p.id)]).map(v => v.toFixed(1)).join(','); if (pts[pts.length - 1] !== s) pts.push(s); }); return '<polyline points="' + pts.join(' ') + '" style="stroke:' + DC[i] + '"/>'; }).join('');
+    const dots = OVL.map(o => { const p = P[o[0]]; if (!p || p.lat == null) return ''; const a = px(p), sa = p.cat === 'sauna'; return '<circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="8" class="' + (sa ? 'sa' : 'ot') + '"/><text x="' + (a[0] + o[2]).toFixed(1) + '" y="' + (a[1] + o[3] + 8).toFixed(1) + '" style="text-anchor:' + o[4] + '">' + o[1] + '</text>'; }).join('');
+    return '<figure class="rmap all"><svg viewBox="0 0 760 440" role="img" aria-label="5일 전체 동선: 나리타, 보소, 스소노, 고텐바, 야마나카코, 요코하마, 가와사키, 도쿄, 나리타"><g class="sea">' + CONFIG.sea.map(s => '<path d="' + s + '"/>').join('') + '</g>' + lines + dots + '</svg><figcaption>' + DAYS.map((d, i) => '<span><i style="background:' + DC[i] + '"></i>' + d.date.slice(8) + '일</span>').join('') + '<span><i class="rd"></i>사우나</span></figcaption></figure>';
+  }
+  function ovRows(c) {
+    return c.rows.map(r => {
+      if (r.type === 'free') return ['오후', r.b.label, ''];
+      if (r.type === 'empty') return /lunch|dinner/.test(r.b.key) ? [r.b.label, '정하지 않음', ''] : null;
+      if (r.type !== 'stop' || r.head) return null;
+      const b = r.b, p = r.p, sa = p.cat === 'sauna';
+      if (!(sa || b.k === 'stay' || b.deadline || p.id === 'shibuya-sky' || (b.k === 'slot' && /lunch|dinner/.test(b.key)))) return null;
+      return [b.tl || toT(r.start), p.ko, sa ? 'sa' : b.k === 'stay' ? 'sy' : '', sa ? '사우나' : b.k === 'stay' ? '숙소' : b.label];
+    }).filter(Boolean);
+  }
+  function vAll() {
+    const cs = DAYS.map(d => compute(d.n)), ph = PH['panorama-dai'], km = cs.reduce((a, c) => a + c.km, 0), dr = cs.reduce((a, c) => a + c.drive, 0);
+    let h = '<section class="hero"><img src="img/' + ph.img + '" alt="' + esc(ph.alt) + '" width="800" height="600"><div><p>2027.01.16 토 – 01.20 수 · 4인 렌터카</p><h1 class="ttl">Japan<br>Sauna Trip 2027</h1></div><a class="cr" href="' + safeUrl(ph.page) + '" target="_blank" rel="noopener">사진 ' + esc(ph.author) + ' / ' + esc(ph.license) + '</a></section>';
+    h += '<p class="lede">나리타에서 차를 받아 보소반도와 후지산 기슭을 지나 요코하마, 도쿄로 들어와요. 사우나는 하루에 한 곳씩 가요.</p>';
+    h += '<div class="sum"><div><small>사우나</small><b>5곳</b><span>매일 한 곳</span></div><div><small>숙박</small><b>4박</b><span>모두 예약 완료</span></div><div><small>운전</small><b>약 ' + Math.round(km / 10) * 10 + 'km</b><span>' + Math.round(dr / 60) + '시간쯤</span></div></div>' + allMap(cs);
+    h += '<h2 class="h2">날짜별 일정</h2><div class="ovl">' + DAYS.map((d, i) => {
+      const p = PH[d.photo], w = bad(cs[i]);
+      return '<button class="ovd" data-act="day" data-v="' + d.n + '" style="--c:' + DC[i] + '"><span class="ovh"><img src="img/' + p.img + '" alt="" loading="lazy" width="88" height="88"><span><small>' + d.date.slice(5).replace('-', '.') + ' ' + d.wd + ' · ' + esc(d.tab) + '</small><b>' + esc(d.title) + '</b>' + (w ? '<em>시간 조정 필요 ' + w + '건</em>' : '') + '</span></span><span class="ovr">' + ovRows(cs[i]).map(r => '<span class="' + r[2] + '"><i>' + esc(r[0]) + '</i><b>' + esc(r[1]) + '</b>' + (r[3] ? '<small>' + esc(r[3]) + '</small>' : '') + '</span>').join('') + '</span></button>';
+    }).join('') + '</div>';
+    h += '<section class="note"><h2>출발 전에 정할 것</h2><ul><li>항공편 도착 시각. 16일 나리타 출발은 ' + S.start[1] + '로 잡아 뒀어요.</li><li>18일 CYCL 예약. 아직 하지 않았어요.</li><li>19일 시부야 스카이 입장권. 1월 5일 0시부터 살 수 있어요.</li><li>19일 도쿄에서 쓸 주차장과 illi Aest 03의 주차 조건.</li></ul></section>';
+    return h + '<p class="foot">날짜를 누르면 자세한 일정이 열려요. 식당이나 출발 시각을 바꾸면 이 화면도 함께 바뀌어요.</p>';
   }
 
   /* ---------- 화면: 일정 ---------- */
@@ -798,7 +834,7 @@ const CONFIG={
 
   /* ---------- 렌더링과 이벤트 ---------- */
   const TABS = [['schedule', '일정'], ['sauna', '사우나'], ['food', '맛집'], ['spot', '스폿'], ['stay', '숙소'], ['drive', '이동'], ['budget', '경비']];
-  const V = { schedule: () => dayTabs() + vSchedule(), sauna: vSauna, food: vFood, spot: vSpot, stay: vStay, drive: vDrive, budget: vBudget };
+  const V = { schedule: () => dayTabs(true) + (S.ov ? vAll() : vSchedule()), sauna: vSauna, food: vFood, spot: vSpot, stay: vStay, drive: vDrive, budget: vBudget };
   function render(top) {
     $('#nav').innerHTML = TABS.map(t => '<button data-act="go" data-tab="' + t[0] + '"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[0]) + '<span>' + t[1] + '</span></button>').join('');
     const open = [...document.querySelectorAll('#app details.bg[open] summary b')].map(x => x.textContent);
@@ -808,8 +844,8 @@ const CONFIG={
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset, v = a.v;
     switch (a.act) {
-      case 'go': S.tab = a.tab; render(true); break;
-      case 'day': S.day = +v; render(true); break;
+      case 'go': if (a.tab === 'schedule' && S.tab === 'schedule') S.ov = true; S.tab = a.tab; render(true); break;
+      case 'day': S.ov = v === '0'; if (+v) S.day = +v; render(true); break;
       case 'fmeal': S.fMeal = v; render(); break;
       case 'fgenre': S.fGenre = v; render(); break;
       case 'sgenre': S.sGenre = v; render(); break;
@@ -849,7 +885,7 @@ const CONFIG={
   });
 
   load();
-  const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), td = DAYS.find(d => d.date === today); if (td) { S.day = td.n; S.tab = 'schedule'; }
+  const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), td = DAYS.find(d => d.date === today); S.ov = !td; if (td) { S.day = td.n; S.tab = 'schedule'; }
   render(true); readShare(); loadWx(); addEventListener('hashchange', readShare);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
   window.__trip = { compute, S: () => S, P, CONFIG, DATA, settle, balance, expText, expLink, shareLink, applyShare, render, bad };
