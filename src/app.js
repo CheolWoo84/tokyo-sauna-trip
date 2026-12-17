@@ -190,27 +190,26 @@
     const dots = OVL.map(o => { const p = P[o[0]]; if (!p || p.lat == null) return ''; const a = px(p), sa = p.cat === 'sauna'; return '<circle cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="8" class="' + (sa ? 'sa' : 'ot') + '"/><text x="' + (a[0] + o[2]).toFixed(1) + '" y="' + (a[1] + o[3] + 8).toFixed(1) + '" style="text-anchor:' + o[4] + '">' + o[1] + '</text>'; }).join('');
     return '<figure class="rmap all"><svg viewBox="0 0 760 440" role="img" aria-label="5일 전체 동선: 나리타, 보소, 스소노, 고텐바, 야마나카코, 요코하마, 가와사키, 도쿄, 나리타"><g class="sea">' + CONFIG.sea.map(s => '<path d="' + s + '"/>').join('') + '</g>' + lines + dots + '</svg><figcaption>' + DAYS.map((d, i) => '<span><i style="background:' + DC[i] + '"></i>' + d.date.slice(8) + '일</span>').join('') + '<span><i class="rd"></i>사우나</span></figcaption></figure>';
   }
-  function ovRows(c) {
-    return c.rows.map(r => {
-      if (r.type === 'free') return ['오후', r.b.label, ''];
-      if (r.type === 'empty') return /lunch|dinner/.test(r.b.key) ? [r.b.label, '정하지 않음', ''] : null;
-      if (r.type !== 'stop' || r.head) return null;
-      const b = r.b, p = r.p, sa = p.cat === 'sauna';
-      if (!(sa || b.k === 'stay' || b.deadline || p.id === 'shibuya-sky' || (b.k === 'slot' && /lunch|dinner/.test(b.key)))) return null;
-      return [b.tl || toT(r.start), p.ko, sa ? 'sa' : b.k === 'stay' ? 'sy' : '', sa ? '사우나' : b.k === 'stay' ? '숙소' : b.label];
-    }).filter(Boolean);
+  function ovRow(r) {
+    if (r.type === 'free') return '<li class="ovf"><i>오후</i><div><b>' + esc(r.b.label) + '</b><small>' + esc(r.b.sub) + '</small></div></li>';
+    if (r.type === 'empty') return /lunch|dinner/.test(r.b.key) ? '<li><button data-act="slot" data-key="' + r.b.key + '"><i>' + toT(r.start) + '</i><span><small>' + esc(r.b.label) + '</small><b>정하지 않음</b></span></button></li>' : '';
+    if (r.type !== 'stop' || r.head) return '';
+    const b = r.b, p = r.p, sa = p.cat === 'sauna', stay = b.k === 'stay';
+    if (!(sa || stay || b.deadline || p.id === 'shibuya-sky' || b.k === 'zone' || (b.k === 'slot' && !/mart/.test(b.key)))) return '';
+    const ph = PH[p.photo || p.id], open = p.cat && p.cat !== 'node', tag = open ? 'button' : 'div';
+    return '<li' + (sa ? ' class="sa"' : '') + '><' + tag + (open ? ' data-act="open" data-id="' + p.id + '"' : '') + '><i>' + esc(b.tl || toT(r.start)) + '</i><span><small>' + (sa ? '오늘의 사우나' : stay ? '숙소' : b.k === 'zone' ? esc(p.genre || '들르는 곳') : esc(b.label)) + '</small><b>' + esc(p.ko) + '</b>' + (p.tagline ? '<em>' + esc(p.tagline) + '</em>' : '') + '</span>' + (ph ? '<img src="img/' + ph.img + '" alt="" loading="lazy" width="76" height="76">' : '') + '</' + tag + '></li>';
   }
+  const credit = ph => '<a class="cr" href="' + safeUrl(ph.page) + '" target="_blank" rel="noopener">사진 ' + esc(ph.author) + ' / ' + esc(ph.license) + '</a>';
   function vAll() {
-    const cs = DAYS.map(d => compute(d.n)), ph = PH['panorama-dai'], km = cs.reduce((a, c) => a + c.km, 0), dr = cs.reduce((a, c) => a + c.drive, 0);
-    let h = '<section class="hero"><img src="img/' + ph.img + '" alt="' + esc(ph.alt) + '" width="800" height="600"><div><p>2027.01.16 토 – 01.20 수 · 4인 렌터카</p><h1 class="ttl">Japan<br>Sauna Trip 2027</h1></div><a class="cr" href="' + safeUrl(ph.page) + '" target="_blank" rel="noopener">사진 ' + esc(ph.author) + ' / ' + esc(ph.license) + '</a></section>';
-    h += '<p class="lede">나리타에서 차를 받아 보소반도와 후지산 기슭을 지나 요코하마, 도쿄로 들어와요. 사우나는 하루에 한 곳씩 가요.</p>';
-    h += '<div class="sum"><div><small>사우나</small><b>5곳</b><span>매일 한 곳</span></div><div><small>숙박</small><b>4박</b><span>모두 예약 완료</span></div><div><small>운전</small><b>약 ' + Math.round(km / 10) * 10 + 'km</b><span>' + Math.round(dr / 60) + '시간쯤</span></div></div>' + allMap(cs);
-    h += '<h2 class="h2">날짜별 일정</h2><div class="ovl">' + DAYS.map((d, i) => {
-      const p = PH[d.photo], w = bad(cs[i]);
-      return '<button class="ovd" data-act="day" data-v="' + d.n + '" style="--c:' + DC[i] + '"><span class="ovh"><img src="img/' + p.img + '" alt="" loading="lazy" width="88" height="88"><span><small>' + d.date.slice(5).replace('-', '.') + ' ' + d.wd + ' · ' + esc(d.tab) + '</small><b>' + esc(d.title) + '</b>' + (w ? '<em>시간 조정 필요 ' + w + '건</em>' : '') + '</span></span><span class="ovr">' + ovRows(cs[i]).map(r => '<span class="' + r[2] + '"><i>' + esc(r[0]) + '</i><b>' + esc(r[1]) + '</b>' + (r[3] ? '<small>' + esc(r[3]) + '</small>' : '') + '</span>').join('') + '</span></button>';
-    }).join('') + '</div>';
+    const cs = DAYS.map(d => compute(d.n)), ph = PH.hero, km = cs.reduce((a, c) => a + c.km, 0), dr = cs.reduce((a, c) => a + c.drive, 0);
+    let h = '<section class="cov"><img src="img/' + ph.img + '" alt="' + esc(ph.alt) + '"><div class="cin"><p class="eye">KANTO · WINTER ROAD TRIP</p><h1>Japan<br>Sauna Trip <i>2027</i></h1><p class="sub">보소반도의 숲속 사우나에서 후지산 기슭, 요코하마 항구, 그리고 도쿄 한복판까지. 네 명이 한 차로 달리는 닷새예요.</p><div class="met"><div><b>01.16 — 01.20</b>토요일부터 수요일</div><div><b>5 Saunas</b>숲 · 산 · 호수 · 도시</div><div><b>4 People</b>렌터카 한 대</div><div><b>4 Nights</b>보소 · 고텐바 · 요코하마 · 고탄다</div></div></div>' + credit(ph) + '</section>';
+    h += dayTabs(true) + '<header class="vh ovt"><h1>하루에 한 번, 다른 풍경 속에서 땀을 흘려요</h1><p>나리타에서 차를 받아 도쿄만과 후지산을 지나 요코하마, 도쿄로 들어와요. 모두 합쳐 약 ' + Math.round(km / 10) * 10 + 'km, 운전은 ' + Math.round(dr / 60) + '시간쯤이에요.</p></header>' + allMap(cs);
+    DAYS.forEach((d, i) => {
+      const ph = PH[d.photo], w = bad(cs[i]);
+      h += '<section class="dsec" style="--c:' + DC[i] + '"><div class="dban"><img src="img/' + ph.img + '" alt="' + esc(ph.alt) + '" loading="lazy"><div class="cin"><b class="no">0' + d.n + '</b><p class="eye">' + d.date.slice(5).replace('-', '.') + ' ' + d.wd + ' · ' + esc(d.en) + '</p><h2>' + esc(d.title) + '</h2></div>' + credit(ph) + '</div><p class="lede">' + esc(d.lede) + '</p>' + (w ? '<p class="warn">' + ic('alert') + '시간을 조정해야 하는 곳이 ' + w + '군데 있어요</p>' : '') + '<ol class="ovr">' + cs[i].rows.map(ovRow).join('') + '</ol><button class="btn wide" data-act="day" data-v="' + d.n + '">' + d.date.slice(8) + '일 자세한 일정과 길찾기</button></section>';
+    });
     h += '<section class="note"><h2>출발 전에 정할 것</h2><ul><li>항공편 도착 시각. 16일 나리타 출발은 ' + S.start[1] + '로 잡아 뒀어요.</li><li>18일 CYCL 예약. 아직 하지 않았어요.</li><li>19일 시부야 스카이 입장권. 1월 5일 0시부터 살 수 있어요.</li><li>19일 도쿄에서 쓸 주차장과 illi Aest 03의 주차 조건.</li></ul></section>';
-    return h + '<p class="foot">날짜를 누르면 자세한 일정이 열려요. 식당이나 출발 시각을 바꾸면 이 화면도 함께 바뀌어요.</p>';
+    return h;
   }
 
   /* ---------- 화면: 일정 ---------- */
@@ -419,7 +418,7 @@
 
   /* ---------- 렌더링과 이벤트 ---------- */
   const TABS = [['schedule', '일정'], ['sauna', '사우나'], ['food', '맛집'], ['spot', '스폿'], ['stay', '숙소'], ['drive', '이동'], ['budget', '경비']];
-  const V = { schedule: () => dayTabs(true) + (S.ov ? vAll() : vSchedule()), sauna: vSauna, food: vFood, spot: vSpot, stay: vStay, drive: vDrive, budget: vBudget };
+  const V = { schedule: () => S.ov ? vAll() : dayTabs(true) + vSchedule(), sauna: vSauna, food: vFood, spot: vSpot, stay: vStay, drive: vDrive, budget: vBudget };
   function render(top) {
     $('#nav').innerHTML = TABS.map(t => '<button data-act="go" data-tab="' + t[0] + '"' + (S.tab === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[0]) + '<span>' + t[1] + '</span></button>').join('');
     const open = [...document.querySelectorAll('#app details.bg[open] summary b')].map(x => x.textContent);
